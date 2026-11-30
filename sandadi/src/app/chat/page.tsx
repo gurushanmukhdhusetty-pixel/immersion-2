@@ -14,7 +14,7 @@ export default async function Inbox() {
         Phone numbers and emails stay hidden until an advance is paid, so the booking stays protected.
       </PageHead>
       {items.length ? <div className="card p-2"><InboxList items={items} user={user} /></div> : (
-        <Empty title="No conversations yet">{user.role === "CHOREOGRAPHER" ? "Enquiries from customers will appear here." : <>Start by <Link href="/post" className="font-semibold text-magenta">posting your requirement</Link>.</>}</Empty>
+        <Empty title="No conversations yet">{user.role === "CHOREOGRAPHER" ? "Enquiries from customers will appear here." : <>Start by <Link href="/post" className="font-medium text-magenta">posting your requirement</Link>.</>}</Empty>
       )}
     </div>
   );

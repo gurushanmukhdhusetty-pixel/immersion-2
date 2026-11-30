@@ -1,37 +1,40 @@
 import type { Config } from "tailwindcss";
 
+/* Minimal palette: paper + ink, one vermilion accent, quiet status tones.
+   Legacy token names (violet/magenta/flame/marigold/rhythm) are mapped onto this palette. */
+const accent = { DEFAULT: "#C2412D", soft: "#F7EAE6" };
 export default {
   content: ["./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        ink: { DEFAULT: "#170A24", soft: "#3B2A4D", mute: "#6E5F80" },
-        cream: { DEFAULT: "#FFF8F0", deep: "#FBEBDD" },
-        violet: { DEFAULT: "#6D28F0", soft: "#EFE7FF" },
-        magenta: { DEFAULT: "#E5177B", soft: "#FFE3F0" },
-        flame: { DEFAULT: "#FF5E2B", soft: "#FFE8DE" },
-        marigold: { DEFAULT: "#FFB21A", soft: "#FFF2D6" },
-        leaf: { DEFAULT: "#0F9D6B", soft: "#DDF6EC" },
+        ink: { DEFAULT: "#151515", soft: "#3F3F3F", mute: "#77746F" },
+        cream: { DEFAULT: "#FAF9F6", deep: "#F2F0EB" },
+        line: "#E6E3DD",
+        accent,
+        magenta: accent,
+        flame: accent,
+        violet: { DEFAULT: "#3F3F3F", soft: "#F2F0EB" },
+        marigold: { DEFAULT: "#B07A1F", soft: "#F8F1E3" },
+        leaf: { DEFAULT: "#2E7253", soft: "#E9F2EC" },
       },
       fontFamily: {
-        display: ["var(--font-display)", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "Georgia", "serif"],
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
       },
       backgroundImage: {
-        rhythm: "linear-gradient(115deg,#6D28F0 0%,#E5177B 42%,#FF5E2B 72%,#FFB21A 100%)",
-        "rhythm-soft": "linear-gradient(115deg,#EFE7FF 0%,#FFE3F0 45%,#FFE8DE 75%,#FFF2D6 100%)",
+        rhythm: "linear-gradient(#151515,#151515)",
+        "rhythm-soft": "linear-gradient(#F2F0EB,#F2F0EB)",
       },
       keyframes: {
-        beat: { "0%,100%": { transform: "scaleY(0.35)" }, "50%": { transform: "scaleY(1)" } },
-        rise: { from: { opacity: "0", transform: "translateY(14px)" }, to: { opacity: "1", transform: "none" } },
-        marquee: { from: { transform: "translateX(0)" }, to: { transform: "translateX(-50%)" } },
-        pulsering: { "0%": { transform: "scale(.8)", opacity: ".7" }, "100%": { transform: "scale(1.6)", opacity: "0" } },
+        beat: { "0%,100%": { opacity: ".25" }, "50%": { opacity: "1" } },
+        rise: { from: { opacity: "0", transform: "translateY(8px)" }, to: { opacity: "1", transform: "none" } },
+        fade: { from: { opacity: "0" }, to: { opacity: "1" } },
       },
       animation: {
         beat: "beat 1s ease-in-out infinite",
-        rise: "rise .6s cubic-bezier(.2,.7,.2,1) both",
-        marquee: "marquee 30s linear infinite",
-        pulsering: "pulsering 1.6s ease-out infinite",
+        rise: "rise .5s cubic-bezier(.2,.7,.2,1) both",
+        fade: "fade .3s ease both",
       },
     },
   },

@@ -9,7 +9,6 @@ export const metadata = { title: "Join as a choreographer" };
 
 const ERR: Record<string, string> = {
   phone: "Enter a valid 10-digit mobile number.",
-  otp: "Phone and email OTPs must both be verified. In demo mode the code is 123456.",
   consent: "Please confirm that your work and details are genuine.",
   exists: "A choreographer profile already exists for this phone number.",
 };
@@ -18,8 +17,8 @@ function Section({ n, title, children }: { n: number; title: string; children: R
   return (
     <section className="card p-6 sm:p-8">
       <div className="mb-5 flex items-center gap-3">
-        <span className="grid h-8 w-8 place-items-center rounded-full bg-rhythm font-display font-bold text-white">{n}</span>
-        <h2 className="font-display text-xl font-bold">{title}</h2>
+        <span className="font-display text-2xl text-accent">0{n}</span>
+        <h2 className="font-display text-3xl">{title}</h2>
       </div>
       {children}
     </section>
@@ -43,7 +42,7 @@ export default async function Join({ searchParams }: { searchParams: { err?: str
             <label><span className="label">Instagram profile *</span><input name="instagram" required placeholder="@yourhandle" className="input" /></label>
             <label className="sm:col-span-2"><span className="label">One-line headline *</span><input name="headline" required maxLength={90} placeholder="e.g. Sangeeth showstopper — family medleys everyone can learn" className="input" /></label>
             <label className="sm:col-span-2"><span className="label">About your style</span><textarea name="bio" rows={3} className="input" placeholder="How you work, who you love working with, what makes your sessions special" /></label>
-            <label><span className="label">Face photograph *</span><input type="file" name="facePhoto" accept="image/*" className="block w-full text-sm file:mr-3 file:rounded-full file:border-0 file:bg-ink file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white" /></label>
+            <label><span className="label">Face photograph *</span><input type="file" name="facePhoto" accept="image/*" className="block w-full text-sm file:mr-3 file:rounded-full file:border-0 file:bg-ink file:px-4 file:py-2 file:text-sm file:font-medium file:text-white" /></label>
             <label><span className="label">Languages</span><input name="languages" placeholder="Telugu, Hindi, English" className="input" /></label>
           </div>
         </Section>
@@ -64,7 +63,7 @@ export default async function Join({ searchParams }: { searchParams: { err?: str
         <Section n={3} title="Previous work (must be real)">
           <label className="block"><span className="label">Work experience *</span><textarea name="pastWork" rows={3} required className="input" placeholder="Events you've choreographed, academies, shows, notable clients" /></label>
           <label className="mt-4 block"><span className="label">Past work photos (up to 6, max 1.5 MB each)</span>
-            <input type="file" name="work" accept="image/*" multiple className="block w-full text-sm file:mr-3 file:rounded-full file:border-0 file:bg-ink file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white" />
+            <input type="file" name="work" accept="image/*" multiple className="block w-full text-sm file:mr-3 file:rounded-full file:border-0 file:bg-ink file:px-4 file:py-2 file:text-sm file:font-medium file:text-white" />
           </label>
           <p className="mt-2 text-xs text-ink-mute">Videos are collected over WhatsApp or Drive during the verification call (Phase 1).</p>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -73,19 +72,16 @@ export default async function Join({ searchParams }: { searchParams: { err?: str
           </div>
         </Section>
 
-        <Section n={4} title="Contact & verification">
-          <p className="mb-4 rounded-2xl bg-violet-soft px-4 py-3 text-sm text-violet">🔒 Customers see your contact details only after they pay an advance.</p>
+        <Section n={4} title="Contact details">
+          <p className="mb-4 text-sm text-ink-mute">Customers see your contact details only after they pay an advance.</p>
           <div className="grid gap-4 sm:grid-cols-2">
             <label><span className="label">Primary phone *</span><input name="phone" required inputMode="numeric" defaultValue={user?.phone} className="input" /></label>
-            <label><span className="label">Phone OTP *</span><input name="otp" required inputMode="numeric" maxLength={6} placeholder="Demo: 123456" className="input font-mono tracking-widest" /></label>
             <label><span className="label">Alternate phone *</span><input name="phoneAlt" required inputMode="numeric" className="input" /></label>
-            <span className="hidden sm:block" />
             <label><span className="label">Primary email *</span><input name="email" type="email" required className="input" /></label>
-            <label><span className="label">Email OTP *</span><input name="emailOtp" required inputMode="numeric" maxLength={6} placeholder="Demo: 123456" className="input font-mono tracking-widest" /></label>
             <label><span className="label">Alternate email *</span><input name="emailAlt" type="email" required className="input" /></label>
           </div>
           <label className="mt-5 flex items-start gap-3 rounded-2xl bg-ink/[.03] p-4 text-sm">
-            <input type="checkbox" name="authentic" className="mt-1 accent-[#E5177B]" required />
+            <input type="checkbox" name="authentic" className="mt-1 accent-[#151515]" required />
             <span>I confirm my previous work is real, my experience is honestly stated, my contact details are valid, and nothing is AI-generated and shown as real. I understand fake profiles are removed. I consent to SANDADI processing my data under India&apos;s DPDP Act.</span>
           </label>
         </Section>

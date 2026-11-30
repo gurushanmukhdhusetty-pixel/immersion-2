@@ -24,11 +24,11 @@ export function InboxList({ items, user, activeId }: { items: Awaited<ReturnType
               <Avatar name={other.name} hue={other.hue} size={44} />
               <div className="min-w-0 flex-1">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="truncate text-sm font-bold">{other.name}</span>
+                  <span className="truncate text-sm font-medium">{other.name}</span>
                   {last && <span className={`shrink-0 text-[11px] ${activeId === c.id ? "text-white/60" : "text-ink-mute"}`}>{fmtShort(last.createdAt)}</span>}
                 </div>
                 <div className={`truncate text-xs ${activeId === c.id ? "text-white/70" : "text-ink-mute"}`}>
-                  {c.requirement ? `${c.requirement.eventType} · ` : ""}{last ? (last.kind === "QUOTE" ? "💸 Quote sent" : last.body) : "No messages yet"}
+                  {c.requirement ? `${c.requirement.eventType} · ` : ""}{last ? (last.kind === "QUOTE" ? "Quote sent" : last.body) : "No messages yet"}
                 </div>
               </div>
               {c.quotes.length > 0 && <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-marigold" title="Quote awaiting payment" />}

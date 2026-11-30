@@ -5,7 +5,7 @@ import { requireUser } from "@/lib/auth";
 import { CONFIG } from "@/lib/config";
 import { daysUntil, fmtDate, inr } from "@/lib/format";
 import { Avatar, Status } from "@/components/ui";
-import { Confetti, Submit } from "@/components/client";
+import { Submit } from "@/components/client";
 import { cancelBooking, payBalance, reportIssue, submitReview } from "../../actions";
 
 export const metadata = { title: "Booking" };
@@ -40,20 +40,19 @@ export default async function BookingPage({ params, searchParams }: { params: { 
 
   return (
     <div className="container-x py-10">
-      {(searchParams.paid || searchParams.done) && <Confetti />}
       {searchParams.paid && (
-        <div className="mb-6 animate-rise rounded-3xl bg-rhythm p-6 text-white">
-          <div className="font-display text-3xl font-extrabold">You&apos;re booked! 🎉</div>
-          <p className="mt-1 text-white/85">Advance of {inr(b.advanceAmount)} received. {b.profile.user.name.split(" ")[0]}&apos;s contact details are now unlocked below.</p>
+        <div className="mb-8 animate-rise rounded-2xl bg-ink p-6 text-white sm:p-8">
+          <div className="font-display text-4xl">You&apos;re booked.</div>
+          <p className="mt-2 text-white/70">Advance of {inr(b.advanceAmount)} received. {b.profile.user.name.split(" ")[0]}&apos;s contact details are now unlocked below.</p>
         </div>
       )}
-      {searchParams.reviewed && <div className="mb-6 rounded-2xl bg-leaf-soft px-4 py-3 text-sm font-semibold text-leaf">Thanks! Your verified review is live on {b.profile.user.name}&apos;s profile.</div>}
-      {searchParams.reported && <div className="mb-6 rounded-2xl bg-marigold-soft px-4 py-3 text-sm font-semibold text-[#9a6400]">Report received. The SANDADI team will review it within 3 working days (draft SLA).</div>}
+      {searchParams.reviewed && <div className="mb-6 rounded-2xl bg-leaf-soft px-4 py-3 text-sm font-medium text-leaf">Thanks! Your verified review is live on {b.profile.user.name}&apos;s profile.</div>}
+      {searchParams.reported && <div className="mb-6 rounded-2xl bg-marigold-soft px-4 py-3 text-sm font-medium text-[#9a6400]">Report received. The SANDADI team will review it within 3 working days (draft SLA).</div>}
 
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <div className="eyebrow">Booking {b.code}</div>
-          <h1 className="h-display mt-2 text-4xl sm:text-5xl">{b.eventType} · {fmtDate(b.eventDate)}</h1>
+          <h1 className="h-display mt-2 text-[40px] sm:text-6xl">{b.eventType} · {fmtDate(b.eventDate)}</h1>
           <p className="mt-2 max-w-2xl text-ink-mute">{b.details}</p>
         </div>
         <Status s={b.status} />
@@ -65,9 +64,9 @@ export default async function BookingPage({ params, searchParams }: { params: { 
           <ol className="card grid gap-0 p-6 sm:grid-cols-5">
             {steps.map((s, i) => (
               <li key={s.t} className="relative flex gap-3 pb-5 sm:block sm:pb-0 sm:pr-3">
-                <span className={`relative z-10 grid h-8 w-8 shrink-0 place-items-center rounded-full text-sm font-bold ${s.done ? "bg-rhythm text-white" : "border-2 border-dashed border-ink/20 text-ink-mute"}`}>{s.done ? "✓" : i + 1}</span>
-                {i < steps.length - 1 && <span className={`absolute left-4 top-8 h-full w-0.5 sm:left-8 sm:top-4 sm:h-0.5 sm:w-full ${s.done ? "bg-magenta/40" : "bg-ink/10"}`} />}
-                <div className="sm:mt-3"><div className="text-sm font-bold leading-tight">{s.t}</div><div className="text-xs text-ink-mute">{s.when}</div></div>
+                <span className={`relative z-10 grid h-8 w-8 shrink-0 place-items-center rounded-full text-sm font-medium ${s.done ? "bg-ink text-white" : "border border-line bg-white text-ink-mute"}`}>{s.done ? "✓" : i + 1}</span>
+                {i < steps.length - 1 && <span className={`absolute left-4 top-8 h-full w-0.5 sm:left-8 sm:top-4 sm:h-0.5 sm:w-full ${s.done ? "bg-ink" : "bg-line"}`} />}
+                <div className="sm:mt-3"><div className="text-sm font-medium leading-tight">{s.t}</div><div className="text-xs text-ink-mute">{s.when}</div></div>
               </li>
             ))}
           </ol>
@@ -77,7 +76,7 @@ export default async function BookingPage({ params, searchParams }: { params: { 
             <div className="grid gap-4 md:grid-cols-2">
               <form action={payBalance} className="card p-6">
                 <input type="hidden" name="bookingId" value={b.id} />
-                <div className="font-display text-xl font-bold">Event done? Pay the balance</div>
+                <div className="font-display text-xl">Event done? Pay the balance</div>
                 <p className="mt-1 text-sm text-ink-mute">{d > 0 ? `Your event is in ${d} days. In the demo you can pay now to see the full flow.` : "Hope it was magical! Paying the balance completes the booking."}</p>
                 <div className="mt-4 flex gap-2">
                   {["UPI", "Card"].map((m, i) => <label key={m} className="pill relative"><input type="radio" name="method" value={m} defaultChecked={i === 0} /><span>{m}</span></label>)}
@@ -86,10 +85,10 @@ export default async function BookingPage({ params, searchParams }: { params: { 
               </form>
               <form action={cancelBooking} className="card p-6">
                 <input type="hidden" name="bookingId" value={b.id} />
-                <div className="font-display text-xl font-bold">Need to cancel?</div>
-                <p className="mt-1 text-sm text-ink-mute">{tier.label} the event: refund of <b className="text-ink">{tier.refundPct}% of the advance ({inr((b.advanceAmount * tier.refundPct) / 100)})</b>.</p>
+                <div className="font-display text-xl">Need to cancel?</div>
+                <p className="mt-1 text-sm text-ink-mute">{tier.label} the event: refund of <b className="font-medium text-ink">{tier.refundPct}% of the advance ({inr((b.advanceAmount * tier.refundPct) / 100)})</b>.</p>
                 <ul className="mt-3 space-y-1 text-xs text-ink-mute">
-                  {CONFIG.cancellation.map((t) => <li key={t.label} className={t === tier ? "font-bold text-ink" : ""}>{t.label}: {t.refundPct}% refund</li>)}
+                  {CONFIG.cancellation.map((t) => <li key={t.label} className={t === tier ? "font-medium text-ink" : ""}>{t.label}: {t.refundPct}% refund</li>)}
                 </ul>
                 <Submit className="btn-ghost mt-4 w-full" pending="Cancelling…">Cancel booking</Submit>
               </form>
@@ -99,11 +98,11 @@ export default async function BookingPage({ params, searchParams }: { params: { 
           {isCustomer && b.status === "COMPLETED" && (
             <form id="review" action={submitReview} className="card scroll-mt-24 p-6">
               <input type="hidden" name="bookingId" value={b.id} />
-              <div className="font-display text-xl font-bold">{b.review ? "Your verified review" : `Rate ${b.profile.user.name.split(" ")[0]}`}</div>
+              <div className="font-display text-xl">{b.review ? "Your verified review" : `Rate ${b.profile.user.name.split(" ")[0]}`}</div>
               <p className="mt-1 text-sm text-ink-mute">Only customers with completed, paid bookings can review. That&apos;s what makes SANDADI reviews trustworthy.</p>
               <div className="stars mt-4 flex flex-row-reverse justify-end gap-1">
                 {[5, 4, 3, 2, 1].map((s) => (
-                  <label key={s} className="cursor-pointer text-4xl transition hover:scale-110" title={`${s} star${s > 1 ? "s" : ""}`}>
+                  <label key={s} className="cursor-pointer p-1 text-4xl transition hover:scale-110" title={`${s} star${s > 1 ? "s" : ""}`}>
                     <input type="radio" name="rating" value={s} defaultChecked={s === (b.review?.rating ?? 5)} className="sr-only" />★
                   </label>
                 ))}
@@ -115,15 +114,15 @@ export default async function BookingPage({ params, searchParams }: { params: { 
 
           {/* payments ledger */}
           <div className="card p-6">
-            <div className="font-display text-xl font-bold">Payments</div>
+            <div className="font-display text-xl">Payments</div>
             <table className="mt-3 w-full text-sm">
               <tbody>
                 {b.payments.map((p) => (
                   <tr key={p.id} className="border-b border-ink/5 last:border-0">
-                    <td className="py-2.5"><span className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${p.kind === "REFUND" ? "bg-flame-soft text-flame" : "bg-leaf-soft text-leaf"}`}>{p.kind.toLowerCase()}</span></td>
+                    <td className="py-2.5"><span className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${p.kind === "REFUND" ? "bg-flame-soft text-flame" : "bg-leaf-soft text-leaf"}`}>{p.kind.toLowerCase()}</span></td>
                     <td className="py-2.5 text-ink-mute">{fmtDate(p.createdAt)} · {p.method}</td>
                     <td className="hidden py-2.5 font-mono text-xs text-ink-mute sm:table-cell">{p.reference}</td>
-                    <td className="py-2.5 text-right font-semibold">{p.kind === "REFUND" ? "−" : ""}{inr(p.amount)}</td>
+                    <td className="py-2.5 text-right font-medium">{p.kind === "REFUND" ? "−" : ""}{inr(p.amount)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -134,7 +133,7 @@ export default async function BookingPage({ params, searchParams }: { params: { 
           {/* report */}
           {b.status !== "CANCELLED" && (
             <details className="card p-6">
-              <summary className="cursor-pointer list-none font-display text-lg font-bold">⚑ Report a problem with this booking</summary>
+              <summary className="cursor-pointer list-none font-display text-lg">Report a problem</summary>
               <form action={reportIssue} className="mt-4 space-y-3">
                 <input type="hidden" name="bookingId" value={b.id} />
                 <select name="reason" className="input"><option>No-show or late</option><option>Quality not as agreed</option><option>Payment issue</option><option>Safety concern</option><option>Other</option></select>
@@ -150,13 +149,13 @@ export default async function BookingPage({ params, searchParams }: { params: { 
           <div className="card p-6">
             <div className="flex items-center gap-3">
               <Avatar name={other.name} hue={other.hue} size={52} />
-              <div><div className="text-xs text-ink-mute">{isChoreo ? "Customer" : "Choreographer"}</div><div className="font-display text-lg font-bold">{other.name}</div></div>
+              <div><div className="text-xs text-ink-mute">{isChoreo ? "Customer" : "Choreographer"}</div><div className="font-display text-lg">{other.name}</div></div>
             </div>
             <div className={`mt-4 rounded-2xl p-4 text-sm ${unlocked ? "bg-leaf-soft" : "bg-ink/5"}`}>
-              <div className="mb-2 text-xs font-bold uppercase tracking-wider text-leaf">{unlocked ? "🔓 Contact unlocked" : "🔒 Booking cancelled"}</div>
+              <div className="mb-2 text-[11px] font-medium uppercase tracking-wider text-leaf">{unlocked ? "Contact unlocked" : "Booking cancelled"}</div>
               {unlocked ? (
                 <dl className="space-y-1.5">
-                  <div className="flex justify-between"><dt className="text-ink-mute">Phone</dt><dd className="font-mono font-semibold"><a href={`tel:+91${other.phone}`}>+91 {other.phone}</a></dd></div>
+                  <div className="flex justify-between"><dt className="text-ink-mute">Phone</dt><dd className="font-mono font-medium"><a href={`tel:+91${other.phone}`}>+91 {other.phone}</a></dd></div>
                   {isCustomer && <div className="flex justify-between"><dt className="text-ink-mute">Alt phone</dt><dd className="font-mono">+91 {b.profile.phoneAlt}</dd></div>}
                   <div className="flex justify-between gap-2"><dt className="text-ink-mute">Email</dt><dd className="truncate">{isCustomer ? b.profile.emailPrimary : other.email ?? "—"}</dd></div>
                   {isCustomer && <div className="flex justify-between"><dt className="text-ink-mute">Instagram</dt><dd>{b.profile.instagram}</dd></div>}
@@ -167,7 +166,7 @@ export default async function BookingPage({ params, searchParams }: { params: { 
           </div>
 
           <div className="card p-6 text-sm">
-            <div className="font-display text-lg font-bold">{isChoreo ? "Your payout" : "Price breakdown"}</div>
+            <div className="font-display text-lg">{isChoreo ? "Your payout" : "Price breakdown"}</div>
             <dl className="mt-3 space-y-2">
               <div className="flex justify-between"><dt className="text-ink-mute">Agreed price</dt><dd>{inr(b.totalAmount)}</dd></div>
               <div className="flex justify-between"><dt className="text-ink-mute">Advance ({Math.round((b.advanceAmount / b.totalAmount) * 100)}%)</dt><dd>{inr(b.advanceAmount)}</dd></div>
@@ -175,7 +174,7 @@ export default async function BookingPage({ params, searchParams }: { params: { 
               {(isChoreo || user.role === "ADMIN") && (
                 <>
                   <div className="flex justify-between text-flame"><dt>SANDADI commission ({b.commissionPct}%)</dt><dd>−{inr(commission)}</dd></div>
-                  <div className="flex justify-between border-t border-ink/10 pt-2 text-base font-bold"><dt>Net payout</dt><dd>{inr(b.totalAmount - commission)}</dd></div>
+                  <div className="flex justify-between border-t border-ink/10 pt-2 text-base font-medium"><dt>Net payout</dt><dd>{inr(b.totalAmount - commission)}</dd></div>
                   <p className="text-xs text-ink-mute">{b.status === "COMPLETED" ? "Released after event (simulated)." : "Released after the event, once the balance is paid."}</p>
                 </>
               )}

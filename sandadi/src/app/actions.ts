@@ -1,9 +1,10 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
-import { currentUser, endSession, requireUser, startSession } from "@/lib/auth";
+import { currentUser, requireUser, startSession } from "@/lib/auth";
 import { CONFIG, zoneOf } from "@/lib/config";
 import { buildMatches, refreshRating } from "@/lib/matching";
 import { daysUntil, inr, scrubContacts } from "@/lib/format";
@@ -27,42 +28,12 @@ function nextBookingCode() {
 
 /* ───────────── Auth: phone + OTP (demo OTP is shown on screen) ───────────── */
 
-export async function requestOtp(fd: FormData) {
-  const phone = normPhone(str(fd, "phone"));
-  const next = str(fd, "next") || "/";
-  if (!/^[6-9]\d{9}$/.test(phone)) redirect(`/login?err=phone&next=${encodeURIComponent(next)}`);
-  await db.otpCode.create({ data: { phone, code: CONFIG.demoOtp, expiresAt: new Date(Date.now() + 10 * 60_000) } });
-  redirect(`/login?step=otp&phone=${phone}&next=${encodeURIComponent(next)}`);
-}
-
-export async function verifyOtp(fd: FormData) {
-  const phone = normPhone(str(fd, "phone"));
-  const code = str(fd, "code");
-  const next = str(fd, "next") || "/";
-  const otp = await db.otpCode.findFirst({ where: { phone, used: false, expiresAt: { gt: new Date() } }, orderBy: { createdAt: "desc" } });
-  if (!otp || otp.code !== code) redirect(`/login?step=otp&phone=${phone}&err=otp&next=${encodeURIComponent(next)}`);
-  await db.otpCode.update({ where: { id: otp.id }, data: { used: true } });
-  let user = await db.user.findUnique({ where: { phone } });
-  if (!user) {
-    const name = str(fd, "name");
-    if (!name) redirect(`/login?step=otp&phone=${phone}&err=name&next=${encodeURIComponent(next)}`);
-    user = await db.user.create({ data: { name, phone, email: str(fd, "email") || null, locality: str(fd, "locality") || null, hue: Math.floor(Math.random() * 360) } });
-  }
-  await startSession(user.id);
-  redirect(next);
-}
-
 export async function demoLogin(fd: FormData) {
   const user = await db.user.findUnique({ where: { phone: str(fd, "phone") } });
-  if (!user) redirect("/login");
+  if (!user) redirect("/demo");
   await startSession(user.id);
   const home = user.role === "ADMIN" ? "/admin" : user.role === "CHOREOGRAPHER" ? "/dashboard" : "/bookings";
   redirect(str(fd, "next") || home);
-}
-
-export async function logout() {
-  await endSession();
-  redirect("/");
 }
 
 /* ───────────── Customer: requirement → matches ───────────── */
@@ -255,7 +226,6 @@ export async function registerChoreographer(fd: FormData) {
   const phone = normPhone(str(fd, "phone"));
   const back = (e: string) => redirect(`/join?err=${e}`);
   if (!/^[6-9]\d{9}$/.test(phone)) back("phone");
-  if (str(fd, "otp") !== CONFIG.demoOtp || str(fd, "emailOtp") !== CONFIG.demoOtp) back("otp");
   if (!fd.get("authentic")) back("consent");
   const existing = await db.user.findUnique({ where: { phone }, include: { profile: true } });
   if (existing?.profile) back("exists");
@@ -316,7 +286,7 @@ export async function resetDemo() {
   const u = await currentUser();
   if (u?.role !== "ADMIN") throw new Error("Admins only");
   await seedDemo(db);
-  redirect("/login?reset=1");
+  redirect("/?reset=1");
 }
 
 /* ───────────── Waitlist for coming-soon categories ───────────── */
@@ -324,4 +294,13 @@ export async function resetDemo() {
 export async function joinWaitlist(fd: FormData) {
   await db.waitlist.create({ data: { category: str(fd, "category"), name: str(fd, "name") || "Guest", phone: normPhone(str(fd, "phone")) } });
   redirect(`/?waitlist=${encodeURIComponent(str(fd, "category"))}#looking`);
+}
+
+/* ───────────── Demo notice gate ───────────── */
+
+export async function acceptNotice(fd: FormData) {
+  // Session cookie: the notice shows again in a new browser session.
+  cookies().set("sandadi_notice", "1", { httpOnly: true, sameSite: "lax", path: "/" });
+  const next = str(fd, "next");
+  redirect(next.startsWith("/") && !next.startsWith("//") ? next : "/");
 }

@@ -36,19 +36,19 @@ export default async function Browse({ searchParams }: { searchParams: { q?: str
         <select name="sort" defaultValue={sort} className={sel}><option value="rating">Top rated</option><option value="price">Lowest price</option><option value="experience">Most experienced</option></select>
         <button className="btn-dark">Search</button>
         <div className="flex flex-wrap items-center gap-2 px-1 sm:col-span-full">
-          <span className="text-xs font-semibold text-ink-mute">Budget up to:</span>
+          <span className="text-xs font-medium text-ink-mute">Budget up to:</span>
           {[15000, 25000, 40000, 60000].map((m) => (
-            <Link key={m} href={{ query: { ...searchParams, max: String(m) } }} className={`chip ${max === String(m) ? "!bg-ink !text-white" : ""}`}>₹{(m / 1000).toFixed(0)}k</Link>
+            <Link key={m} href={{ query: { ...searchParams, max: String(m) } }} className={`chip !py-1.5 ${max === String(m) ? "!border-ink !bg-ink !text-white" : ""}`}>₹{(m / 1000).toFixed(0)}k</Link>
           ))}
-          {(q || style || event || zone || max) && <Link href="/choreographers" className="text-xs font-bold text-magenta">Clear filters</Link>}
+          {(q || style || event || zone || max) && <Link href="/choreographers" className="text-xs text-accent underline">Clear filters</Link>}
         </div>
       </form>
 
       <p className="mb-4 text-sm text-ink-mute">{list.length} choreographer{list.length === 1 ? "" : "s"}</p>
       {list.length ? (
-        <div className="stagger grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{list.map((p) => <ChoreoCard key={p.id} p={p} />)}</div>
+        <div className="stagger grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">{list.map((p) => <ChoreoCard key={p.id} p={p} />)}</div>
       ) : (
-        <Empty title="No one matches those filters yet">Try a wider budget or another area — or <Link href="/post" className="font-semibold text-magenta">post your requirement</Link> and we&apos;ll match you.</Empty>
+        <Empty title="No one matches those filters yet">Try a wider budget or another area — or <Link href="/post" className="font-medium text-magenta">post your requirement</Link> and we&apos;ll match you.</Empty>
       )}
     </div>
   );

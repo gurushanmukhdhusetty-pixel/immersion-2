@@ -23,7 +23,7 @@ npm run dev                     # http://localhost:3000
 
 `npm run db:reset` (or **Admin → Reset demo data**) restores the demo state at any time.
 
-## Demo accounts — OTP is always `123456`
+## Demo views (no login — visitors are signed in automatically)
 
 | Role | Phone | What to try |
 |---|---|---|
@@ -31,11 +31,11 @@ npm run dev                     # http://localhost:3000
 | Choreographer — Arjun | 9000000101 | **Dashboard** stats and payouts; Rahul's enquiry is waiting for a **quote**. |
 | Admin — Ops | 9000000999 | Approve the 2 pending choreographers, resolve the open dispute, view success metrics. |
 
-Or switch roles at any time from the dark demo bar at the top of every page.
+Visitors first see a notice screen, then enter the demo as the customer. Switch roles from the bar at the top of every page or at `/demo`.
 
 ## What works end-to-end
 
-- Phone-OTP login and sign-up (simulated SMS)
+- Opening notice gate, then automatic demo sign-in with one-tap role switching
 - Post a requirement (with optional reference image) → 3–5 scored matches
 - Browse and filter verified choreographers; profiles with portfolio and verified reviews
 - In-app chat (auto-refreshes) with **phone, email and WhatsApp masking until the advance is paid**

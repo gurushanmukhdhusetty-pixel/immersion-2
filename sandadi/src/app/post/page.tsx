@@ -11,7 +11,7 @@ export default async function Post({ searchParams }: { searchParams: Record<stri
   const user = await currentUser();
   if (!user) {
     const qs = new URLSearchParams(Object.entries(searchParams).filter(([, v]) => v) as [string, string][]).toString();
-    redirect(`/login?next=${encodeURIComponent("/post" + (qs ? "?" + qs : ""))}`);
+    redirect(`/demo?next=${encodeURIComponent("/post" + (qs ? "?" + qs : ""))}`);
   }
   const minDate = new Date(Date.now() + 86_400_000).toISOString().slice(0, 10);
   const defDate = searchParams.eventDate || new Date(Date.now() + 40 * 86_400_000).toISOString().slice(0, 10);
@@ -32,7 +32,7 @@ export default async function Post({ searchParams }: { searchParams: Record<stri
               ))}
               {COMING_EVENT_TYPES.map((e) => (
                 <span key={e.name} title={`Coming in phase ${e.phase}`} className="inline-flex cursor-not-allowed items-center gap-1.5 rounded-full border border-dashed border-ink/15 px-3.5 py-2 text-sm text-ink-mute/70">
-                  {e.name} <span className="rounded-full bg-ink/5 px-1.5 text-[10px] font-bold">SOON</span>
+                  {e.name} <span className="rounded-full bg-ink/5 px-1.5 text-[10px] font-medium">SOON</span>
                 </span>
               ))}
             </div>
@@ -67,7 +67,7 @@ export default async function Post({ searchParams }: { searchParams: Record<stri
           </label>
           <label className="block">
             <span className="label">Reference image (optional)</span>
-            <input type="file" name="reference" accept="image/*" className="block w-full text-sm file:mr-3 file:rounded-full file:border-0 file:bg-ink file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white" />
+            <input type="file" name="reference" accept="image/*" className="block w-full text-sm file:mr-3 file:rounded-full file:border-0 file:bg-ink file:px-4 file:py-2 file:text-sm file:font-medium file:text-white" />
             <span className="mt-1 block text-xs text-ink-mute">A screenshot of a performance or vibe you like. Max 1.5 MB.</span>
           </label>
         </section>

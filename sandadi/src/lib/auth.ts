@@ -5,17 +5,19 @@ import { db } from "./db";
 import type { Role } from "@prisma/client";
 
 const COOKIE = "sandadi_session";
+export const DEMO_CUSTOMER_PHONE = "9000000001";
 
 export async function currentUser() {
   const sid = cookies().get(COOKIE)?.value;
-  if (!sid) return null;
-  const s = await db.session.findUnique({ where: { id: sid }, include: { user: { include: { profile: true } } } });
-  return s?.user ?? null;
+  const s = sid ? await db.session.findUnique({ where: { id: sid }, include: { user: { include: { profile: true } } } }) : null;
+  if (s?.user) return s.user;
+  // Demo mode: no login — visitors are signed in automatically as the demo customer.
+  return db.user.findUnique({ where: { phone: DEMO_CUSTOMER_PHONE }, include: { profile: true } });
 }
 
 export async function requireUser(role?: Role, next = "/") {
   const u = await currentUser();
-  if (!u) redirect(`/login?next=${encodeURIComponent(next)}`);
+  if (!u) redirect(`/demo?next=${encodeURIComponent(next)}`);
   if (role && u.role !== role && u.role !== "ADMIN") redirect("/?denied=1");
   return u;
 }

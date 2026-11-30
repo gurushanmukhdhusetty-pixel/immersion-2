@@ -1,142 +1,117 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
-import { Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google";
+import { Instrument_Serif, Inter } from "next/font/google";
 import "./globals.css";
 import { currentUser } from "@/lib/auth";
-import { db } from "@/lib/db";
 import { Avatar, Logo } from "@/components/ui";
-import { demoLogin, logout } from "./actions";
+import { NavLinks, TabBar } from "@/components/client";
+import { NoticeGate } from "@/components/notice";
+import { cookies, headers } from "next/headers";
+import { demoLogin } from "./actions";
 
-const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display", weight: ["500", "700", "800"] });
-const sans = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-sans" });
+const display = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-display" });
+const sans = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
 export const metadata: Metadata = {
   title: { default: "SANDADI — Celebrate with the right moves", template: "%s · SANDADI" },
-  description: "Hyderabad's trusted platform to book verified choreographers for Sangeeth, weddings and every celebration.",
+  description: "Hyderabad's trusted platform to book verified choreographers. Demo preview.",
+  robots: { index: false, follow: false },
 };
-export const viewport: Viewport = { themeColor: "#170A24" };
+export const viewport: Viewport = { themeColor: "#FAF9F6", width: "device-width", initialScale: 1, viewportFit: "cover" };
 
-const DEMO = [
-  { phone: "9000000001", label: "Customer", who: "Priya" },
-  { phone: "9000000101", label: "Choreographer", who: "Arjun" },
-  { phone: "9000000999", label: "Admin", who: "Ops" },
+const ROLES = [
+  { phone: "9000000001", label: "Customer" },
+  { phone: "9000000101", label: "Choreographer" },
+  { phone: "9000000999", label: "Admin" },
 ];
 
+type Tab = { href: string; label: string; icon: string };
+const I = {
+  home: "M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1z",
+  search: "M11 4a7 7 0 105.3 11.6L20 19.3M11 4a7 7 0 010 14",
+  chat: "M4 5h16v11H8l-4 4z",
+  cal: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4",
+  grid: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
+  user: "M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0",
+  plus: "M12 5v14M5 12h14",
+};
+
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  if (!cookies().get("sandadi_notice")) {
+    return (
+      <html lang="en" className={`${display.variable} ${sans.variable}`}>
+        <body><NoticeGate next={headers().get("x-path") ?? "/"} /></body>
+      </html>
+    );
+  }
   const user = await currentUser();
-  const unread = user
-    ? await db.conversation.count({
-        where: user.role === "CHOREOGRAPHER" ? { profile: { userId: user.id } } : { customerId: user.id },
-      })
-    : 0;
-  const links = !user
-    ? [{ href: "/choreographers", label: "Choreographers" }, { href: "/#how", label: "How it works" }, { href: "/join", label: "Join as choreographer" }]
-    : user.role === "CHOREOGRAPHER"
-      ? [{ href: "/dashboard", label: "Dashboard" }, { href: "/chat", label: "Enquiries" }, { href: `/choreographers/${user.profile?.slug ?? ""}`, label: "My profile" }]
-      : user.role === "ADMIN"
-        ? [{ href: "/admin", label: "Admin" }, { href: "/choreographers", label: "Choreographers" }]
-        : [{ href: "/choreographers", label: "Choreographers" }, { href: "/chat", label: "Chats" }, { href: "/bookings", label: "My bookings" }];
+  const role = user?.role ?? "CUSTOMER";
+  const tabs: Tab[] =
+    role === "CHOREOGRAPHER"
+      ? [{ href: "/dashboard", label: "Dashboard", icon: I.grid }, { href: "/chat", label: "Enquiries", icon: I.chat }, { href: `/choreographers/${user?.profile?.slug ?? ""}`, label: "Profile", icon: I.user }]
+      : role === "ADMIN"
+        ? [{ href: "/admin", label: "Admin", icon: I.grid }, { href: "/choreographers", label: "Explore", icon: I.search }, { href: "/", label: "Home", icon: I.home }]
+        : [{ href: "/", label: "Home", icon: I.home }, { href: "/choreographers", label: "Explore", icon: I.search }, { href: "/post", label: "Post", icon: I.plus }, { href: "/chat", label: "Chats", icon: I.chat }, { href: "/bookings", label: "Bookings", icon: I.cal }];
 
   return (
     <html lang="en" className={`${display.variable} ${sans.variable}`}>
       <body className="min-h-screen">
-        {/* Demo bar */}
-        <div className="bg-ink text-[12px] text-white/80">
-          <div className="container-x flex flex-wrap items-center gap-x-3 gap-y-1 py-1.5">
-            <span className="flex items-center gap-1.5 font-semibold text-white">
-              <span className="relative flex h-2 w-2"><span className="absolute inset-0 animate-pulsering rounded-full bg-marigold" /><span className="relative h-2 w-2 rounded-full bg-marigold" /></span>
-              Demo mode
-            </span>
-            <span className="hidden sm:inline">OTP is always <b className="text-marigold">123456</b> · payments are simulated</span>
-            <span className="ml-auto flex items-center gap-1">
-              <span className="hidden md:inline">View as:</span>
-              {DEMO.map((d) => (
-                <form key={d.phone} action={demoLogin}>
-                  <input type="hidden" name="phone" value={d.phone} />
-                  <button className={`rounded-full px-2.5 py-0.5 font-semibold transition hover:bg-white/15 ${user?.phone === d.phone ? "bg-white text-ink hover:bg-white" : ""}`}>
-                    {d.label}
-                  </button>
+        {/* demo role bar */}
+        <div className="border-b border-line bg-white text-xs">
+          <div className="container-x flex h-9 items-center gap-3">
+            <span className="flex items-center gap-1.5 font-medium"><span className="h-1.5 w-1.5 rounded-full bg-accent" />Demo</span>
+            <span className="hidden text-ink-mute sm:inline">Sample data · payments simulated</span>
+            <div className="no-scrollbar ml-auto flex items-center gap-0.5 overflow-x-auto">
+              {ROLES.map((r) => (
+                <form key={r.phone} action={demoLogin}>
+                  <input type="hidden" name="phone" value={r.phone} />
+                  <button className={`rounded-full px-2.5 py-1 transition ${user?.phone === r.phone ? "bg-ink text-white" : "text-ink-mute hover:text-ink"}`}>{r.label}</button>
                 </form>
               ))}
-            </span>
+            </div>
           </div>
         </div>
 
-        <header className="sticky top-0 z-40 border-b border-ink/[.06] bg-cream/80 backdrop-blur-xl">
-          <div className="container-x flex h-16 items-center gap-6">
+        <header className="sticky top-0 z-40 border-b border-line bg-cream/90 backdrop-blur-md">
+          <div className="container-x flex h-14 items-center gap-8 sm:h-16">
             <Logo />
-            <nav className="hidden items-center gap-1 md:flex">
-              {links.map((l) => (
-                <Link key={l.href} href={l.href} className="rounded-full px-3 py-2 text-sm font-medium text-ink-soft transition hover:bg-ink/5 hover:text-ink">
-                  {l.label}
-                  {l.href === "/chat" && unread > 0 && <span className="ml-1.5 rounded-full bg-magenta px-1.5 py-0.5 text-[10px] font-bold text-white">{unread}</span>}
-                </Link>
-              ))}
+            <nav className="hidden items-center gap-6 md:flex">
+              <NavLinks tabs={tabs.filter((t) => t.href !== "/").map(({ href, label }) => ({ href, label }))} />
             </nav>
-            <div className="ml-auto flex items-center gap-2">
-              {user ? (
-                <details className="group relative">
-                  <summary className="flex cursor-pointer list-none items-center gap-2 rounded-full p-1 pr-3 hover:bg-ink/5">
-                    <Avatar name={user.name} hue={user.hue} size={32} />
-                    <span className="hidden text-sm font-semibold sm:inline">{user.name.split(" ")[0]}</span>
-                  </summary>
-                  <div className="absolute right-0 mt-2 w-56 overflow-hidden rounded-2xl border border-ink/10 bg-white p-1.5 shadow-xl">
-                    <div className="px-3 py-2 text-xs text-ink-mute">Signed in as <b className="text-ink">{user.name}</b><br />{user.role.toLowerCase()} · {user.phone}</div>
-                    {links.map((l) => <Link key={l.href} href={l.href} className="block rounded-xl px-3 py-2 text-sm hover:bg-ink/5 md:hidden">{l.label}</Link>)}
-                    <form action={logout}><button className="w-full rounded-xl px-3 py-2 text-left text-sm hover:bg-ink/5">Log out</button></form>
-                  </div>
-                </details>
-              ) : (
-                <>
-                  <Link href="/login" className="btn-ghost btn-sm hidden sm:inline-flex">Log in</Link>
-                  <Link href="/post" className="btn-primary btn-sm">Find a choreographer</Link>
-                </>
+            <div className="ml-auto flex items-center gap-3">
+              {role === "CUSTOMER" && <Link href="/post" className="btn-primary btn-sm hidden sm:inline-flex">Find a choreographer</Link>}
+              {user && (
+                <Link href="/demo" className="flex items-center gap-2" title="Switch demo view">
+                  <Avatar name={user.name} hue={user.hue} photo={user.photo} size={30} />
+                  <span className="hidden text-sm lg:inline">{user.name.split(" ")[0]}</span>
+                </Link>
               )}
             </div>
           </div>
-          {/* mobile nav */}
-          <nav className="container-x flex gap-1 overflow-x-auto pb-2 md:hidden">
-            {links.map((l) => (
-              <Link key={l.href} href={l.href} className="shrink-0 rounded-full bg-ink/5 px-3 py-1.5 text-xs font-semibold">{l.label}</Link>
-            ))}
-          </nav>
         </header>
 
-        <main>{children}</main>
+        <main className="pb-24 md:pb-0">{children}</main>
 
-        <footer className="mt-24 bg-ink text-white">
-          <div className="container-x grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <footer className="mb-[calc(64px+env(safe-area-inset-bottom))] border-t border-line md:mb-0">
+          <div className="container-x grid gap-8 py-12 md:grid-cols-[1.5fr_1fr_1fr]">
             <div>
-              <Logo light size="lg" />
-              <p className="mt-3 max-w-xs text-sm text-white/60">Celebrate with the right moves. Hyderabad&apos;s trusted way to book verified choreographers.</p>
-              <p className="mt-6 font-display text-4xl font-extrabold text-white/10">సందడి</p>
+              <Logo size="lg" />
+              <p className="mt-3 max-w-xs text-sm text-ink-mute">Celebrate with the right moves. Book verified choreographers in Hyderabad.</p>
             </div>
-            <div>
-              <div className="mb-3 text-xs font-bold uppercase tracking-widest text-white/40">Customers</div>
-              <ul className="space-y-2 text-sm text-white/75">
-                <li><Link href="/post" className="hover:text-white">Post a requirement</Link></li>
-                <li><Link href="/choreographers" className="hover:text-white">Browse choreographers</Link></li>
-                <li><Link href="/#trust" className="hover:text-white">How we verify</Link></li>
-              </ul>
-            </div>
-            <div>
-              <div className="mb-3 text-xs font-bold uppercase tracking-widest text-white/40">Choreographers</div>
-              <ul className="space-y-2 text-sm text-white/75">
-                <li><Link href="/join" className="hover:text-white">Join SANDADI</Link></li>
-                <li><Link href="/#pricing" className="hover:text-white">Pay only on bookings</Link></li>
-              </ul>
-            </div>
-            <div>
-              <div className="mb-3 text-xs font-bold uppercase tracking-widest text-white/40">Policies (draft)</div>
-              <ul className="space-y-2 text-sm text-white/75">
-                <li>Cancellation &amp; refunds</li>
-                <li>Privacy · DPDP Act</li>
-                <li>Report a problem</li>
-              </ul>
+            <ul className="space-y-2 text-sm text-ink-soft">
+              <li><Link href="/post" className="hover:text-ink">Post a requirement</Link></li>
+              <li><Link href="/choreographers" className="hover:text-ink">Browse choreographers</Link></li>
+              <li><Link href="/join" className="hover:text-ink">Join as a choreographer</Link></li>
+            </ul>
+            <div className="text-xs leading-relaxed text-ink-mute">
+              Demo for a select audience and potential partners only. All data is AI-generated.
+              <p className="mt-2 font-medium text-ink">All rights and copyrights reserved by Bhuvan Chandar. Copying or malicious reproduction of this platform/idea shall result in legal action.</p>
             </div>
           </div>
-          <div className="border-t border-white/10 py-5 text-center text-xs text-white/40">© 2026 SANDADI · Hyderabad · MVP demo — all people and bookings shown are fictional</div>
+          <div className="container-x border-t border-line py-5 text-xs text-ink-mute">© 2026 Bhuvan Chandar · SANDADI · Hyderabad</div>
         </footer>
+
+        <TabBar tabs={tabs} />
       </body>
     </html>
   );

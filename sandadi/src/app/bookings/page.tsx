@@ -19,11 +19,11 @@ export default async function Bookings() {
 
   return (
     <div className="container-x py-12">
-      <PageHead eyebrow={`Hi ${user.name.split(" ")[0]} 👋`} title="Your celebrations" />
+      <PageHead eyebrow={`Hi ${user.name.split(" ")[0]}`} title="Your celebrations" />
       {needsAction.length > 0 && (
-        <div className="mb-8 rounded-3xl bg-rhythm p-[2px]">
-          <div className="rounded-[22px] bg-white p-5">
-            <div className="font-display text-lg font-bold">Needs your attention</div>
+        <div className="mb-8 rounded-2xl border border-ink">
+          <div className="p-5">
+            <div className="font-display text-lg">Needs your attention</div>
             <ul className="mt-2 space-y-2">
               {needsAction.map((b) => (
                 <li key={b.id} className="flex flex-wrap items-center justify-between gap-2 text-sm">
@@ -44,14 +44,14 @@ export default async function Bookings() {
               {bookings.map((b) => (
                 <Link key={b.id} href={`/bookings/${b.id}`} className="card flex items-center gap-4 p-4 transition hover:-translate-y-0.5">
                   <div className="grid w-16 shrink-0 place-items-center rounded-2xl bg-ink py-2 text-white">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-white/60">{new Date(b.eventDate).toLocaleString("en-IN", { month: "short" })}</span>
-                    <span className="font-display text-2xl font-extrabold leading-none">{new Date(b.eventDate).getDate()}</span>
+                    <span className="text-[10px] font-medium uppercase tracking-wider text-white/60">{new Date(b.eventDate).toLocaleString("en-IN", { month: "short" })}</span>
+                    <span className="font-display text-3xl leading-none">{new Date(b.eventDate).getDate()}</span>
                   </div>
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2"><span className="font-bold">{b.eventType}</span><Status s={b.status} /></div>
+                    <div className="flex items-center gap-2"><span className="font-medium">{b.eventType}</span><Status s={b.status} /></div>
                     <div className="mt-0.5 flex items-center gap-2 text-sm text-ink-mute"><Avatar name={b.profile.user.name} hue={b.profile.user.hue} size={20} />{b.profile.user.name} · {b.code}</div>
                   </div>
-                  <div className="text-right text-sm"><div className="font-display text-lg font-bold">{inr(b.totalAmount)}</div><div className="text-xs text-ink-mute">{fmtDate(b.eventDate)}</div></div>
+                  <div className="text-right text-sm"><div className="font-display text-lg">{inr(b.totalAmount)}</div><div className="text-xs text-ink-mute">{fmtDate(b.eventDate)}</div></div>
                 </Link>
               ))}
             </div>
@@ -63,12 +63,12 @@ export default async function Bookings() {
           <div className="space-y-3">
             {reqs.map((r) => (
               <Link key={r.id} href={`/requirements/${r.id}`} className="card block p-4 transition hover:-translate-y-0.5">
-                <div className="flex items-center justify-between"><span className="font-bold">{r.eventType} · {fmtDate(r.eventDate)}</span><Status s={r.status} /></div>
+                <div className="flex items-center justify-between"><span className="font-medium">{r.eventType} · {fmtDate(r.eventDate)}</span><Status s={r.status} /></div>
                 <div className="mt-1 text-sm text-ink-mute">{r.locality} · {r.dancers} dancers · {inr(r.budgetMin)}–{inr(r.budgetMax)}</div>
-                <div className="mt-2 text-xs font-bold text-magenta">{r._count.matches} matches →</div>
+                <div className="mt-2 text-xs font-medium text-magenta">{r._count.matches} matches →</div>
               </Link>
             ))}
-            {!reqs.length && <Empty title="Nothing posted yet"><Link href="/post" className="font-semibold text-magenta">Post a requirement</Link> to get matched.</Empty>}
+            {!reqs.length && <Empty title="Nothing posted yet"><Link href="/post" className="font-medium text-magenta">Post a requirement</Link> to get matched.</Empty>}
           </div>
         </section>
       </div>

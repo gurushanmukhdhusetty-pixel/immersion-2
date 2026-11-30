@@ -30,17 +30,17 @@ export default async function Pay({ params }: { params: { quoteId: string } }) {
         <input type="hidden" name="quoteId" value={q.id} />
         <div className="flex items-center justify-between">
           <div className="eyebrow">Secure checkout</div>
-          <span className="rounded-full bg-marigold-soft px-2.5 py-1 text-[11px] font-bold text-[#9a6400]">Simulated gateway · no real money</span>
+          <span className="text-[11px] text-ink-mute">Simulated · no real money</span>
         </div>
         <h1 className="h-display mt-2 text-4xl">Pay advance &amp; confirm</h1>
         <p className="mt-2 text-sm text-ink-mute">The advance is held by SANDADI and released to {p.user.name.split(" ")[0]} after your event. Cancel more than 15 days before the event for a full refund (draft policy).</p>
         <fieldset className="mt-6 space-y-2">
           <legend className="label">Payment method</legend>
           {METHODS.map(([v, t, d], i) => (
-            <label key={v} className="flex cursor-pointer items-center gap-3 rounded-2xl border border-ink/10 p-4 transition has-[:checked]:border-magenta has-[:checked]:bg-magenta-soft/40">
-              <input type="radio" name="method" value={v} defaultChecked={i === 0} className="accent-[#E5177B]" />
-              <div className="flex-1"><div className="font-semibold">{t}</div><div className="text-xs text-ink-mute">{d}</div></div>
-              {v === "UPI" && <span className="rounded-full bg-leaf-soft px-2 py-0.5 text-[10px] font-bold text-leaf">FASTEST</span>}
+            <label key={v} className="flex cursor-pointer items-center gap-3 rounded-2xl border border-ink/10 p-4 transition has-[:checked]:border-ink">
+              <input type="radio" name="method" value={v} defaultChecked={i === 0} className="accent-[#151515]" />
+              <div className="flex-1"><div className="font-medium">{t}</div><div className="text-xs text-ink-mute">{d}</div></div>
+              {v === "UPI" && <span className="text-[10px] uppercase tracking-wider text-leaf">Fastest</span>}
             </label>
           ))}
         </fieldset>
@@ -50,16 +50,16 @@ export default async function Pay({ params }: { params: { quoteId: string } }) {
 
       <aside className="card h-fit overflow-hidden">
         <div className="bg-ink p-6 text-white">
-          <div className="flex items-center gap-3"><Avatar name={p.user.name} hue={p.user.hue} /><div><div className="font-bold">{p.user.name}</div><div className="text-xs text-white/60">{q.eventType} · {fmtDate(q.eventDate)}</div></div></div>
+          <div className="flex items-center gap-3"><Avatar name={p.user.name} hue={p.user.hue} /><div><div className="font-medium">{p.user.name}</div><div className="text-xs text-white/60">{q.eventType} · {fmtDate(q.eventDate)}</div></div></div>
           <p className="mt-4 text-sm text-white/75">{q.details}</p>
         </div>
         <dl className="space-y-3 p-6 text-sm">
-          <div className="flex justify-between"><dt className="text-ink-mute">Agreed price</dt><dd className="font-semibold">{inr(q.amount)}</dd></div>
+          <div className="flex justify-between"><dt className="text-ink-mute">Agreed price</dt><dd className="font-medium">{inr(q.amount)}</dd></div>
           <div className="flex justify-between"><dt className="text-ink-mute">Balance after event</dt><dd>{inr(q.amount - adv)}</dd></div>
-          <div className="flex justify-between"><dt className="text-ink-mute">Platform fee for you</dt><dd className="font-semibold text-leaf">₹0</dd></div>
-          <div className="flex justify-between border-t border-ink/10 pt-3 text-base"><dt className="font-bold">Pay now ({q.advancePct}%)</dt><dd className="font-display text-2xl font-extrabold">{inr(adv)}</dd></div>
+          <div className="flex justify-between"><dt className="text-ink-mute">Platform fee for you</dt><dd className="font-medium text-leaf">₹0</dd></div>
+          <div className="flex justify-between border-t border-ink/10 pt-3 text-base"><dt className="font-medium">Pay now ({q.advancePct}%)</dt><dd className="font-display text-3xl">{inr(adv)}</dd></div>
         </dl>
-        <div className="border-t border-ink/5 bg-violet-soft/50 px-6 py-4 text-xs text-violet">🔓 After payment, phone numbers and emails unlock for both of you.</div>
+        <div className="border-t border-line px-6 py-4 text-xs text-ink-mute">After payment, phone numbers and emails unlock for both of you.</div>
       </aside>
     </div>
   );

@@ -27,9 +27,9 @@ export default async function Dashboard({ searchParams }: { searchParams: { welc
   return (
     <div className="container-x py-10">
       {searchParams.welcome && (
-        <div className="mb-6 animate-rise rounded-3xl bg-rhythm p-6 text-white">
-          <div className="font-display text-3xl font-extrabold">Welcome to SANDADI, {user.name.split(" ")[0]}! 💃</div>
-          <p className="mt-1 text-white/85">Your profile has been submitted. Our team will check your identity, Instagram and past work, schedule a short video call and contact your two client references.</p>
+        <div className="mb-6 animate-rise rounded-2xl bg-ink p-6 text-white">
+          <div className="font-display text-4xl">Welcome, {user.name.split(" ")[0]}.</div>
+          <p className="mt-2 text-white/70">Your profile has been submitted. Our team will check your identity, Instagram and past work, schedule a short video call and contact your two client references.</p>
         </div>
       )}
 
@@ -47,11 +47,11 @@ export default async function Dashboard({ searchParams }: { searchParams: { welc
 
       {p.status !== "VERIFIED" && (
         <div className="card mt-6 p-6">
-          <div className="font-display text-xl font-bold">{p.status === "PENDING" ? "Verification in progress" : "Verification not approved"}</div>
+          <div className="font-display text-xl">{p.status === "PENDING" ? "Verification in progress" : "Verification not approved"}</div>
           {p.adminNote && <p className="mt-1 text-sm text-flame">Note from SANDADI: {p.adminNote}</p>}
           <ol className="mt-4 grid gap-3 sm:grid-cols-4">
             {["Profile & past work submitted", "Identity & Instagram check", "Short video call", "Two client references"].map((s, i) => (
-              <li key={s} className={`rounded-2xl p-4 text-sm ${i === 0 ? "bg-leaf-soft text-leaf" : "bg-ink/[.03] text-ink-mute"}`}><b className="block text-lg">{i === 0 ? "✓" : "○"}</b>{s}</li>
+              <li key={s} className={`rounded-2xl p-4 text-sm ${i === 0 ? "bg-leaf-soft text-leaf" : "bg-ink/[.03] text-ink-mute"}`}><b className="block font-display text-2xl font-normal">{i === 0 ? "✓" : `0${i + 1}`}</b>{s}</li>
             ))}
           </ol>
           <p className="mt-3 text-xs text-ink-mute">Demo tip: switch to <b>Admin</b> in the top bar to approve this profile.</p>
@@ -67,8 +67,8 @@ export default async function Dashboard({ searchParams }: { searchParams: { welc
           ["Commission paid", inr(commission), "only on bookings"],
         ].map(([k, v, s], i) => (
           <div key={k} className={`rounded-3xl p-5 ${i === 3 ? "bg-ink text-white" : "card"}`}>
-            <div className={`text-xs font-semibold ${i === 3 ? "text-white/60" : "text-ink-mute"}`}>{k}</div>
-            <div className="mt-1 font-display text-3xl font-extrabold">{v}</div>
+            <div className={`text-xs font-medium ${i === 3 ? "text-white/60" : "text-ink-mute"}`}>{k}</div>
+            <div className="mt-1 font-display text-4xl">{v}</div>
             <div className={`text-xs ${i === 3 ? "text-white/60" : "text-ink-mute"}`}>{s}</div>
           </div>
         ))}
@@ -86,10 +86,10 @@ export default async function Dashboard({ searchParams }: { searchParams: { welc
                   <Link key={c.id} href={`/chat/${c.id}`} className="flex items-center gap-3 p-4 transition hover:bg-ink/[.02]">
                     <Avatar name={c.customer.name} hue={c.customer.hue} size={40} />
                     <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-2 text-sm font-bold">{c.customer.name}{needsReply && <span className="rounded-full bg-magenta px-2 py-0.5 text-[10px] text-white">Reply</span>}</div>
+                      <div className="flex items-center gap-2 text-sm font-medium">{c.customer.name}{needsReply && <span className="rounded-full bg-accent px-2 py-0.5 text-[10px] font-normal text-white">Reply</span>}</div>
                       <div className="truncate text-xs text-ink-mute">{c.requirement ? `${c.requirement.eventType} · ${fmtShort(c.requirement.eventDate)} · ${c.requirement.dancers} dancers · ${inr(c.requirement.budgetMin)}–${inr(c.requirement.budgetMax)}` : "General enquiry"}</div>
                     </div>
-                    {q ? <Status s={q.status} /> : <span className="text-xs font-bold text-magenta">Send quote →</span>}
+                    {q ? <Status s={q.status} /> : <span className="text-xs font-medium text-magenta">Send quote →</span>}
                   </Link>
                 );
               })}
@@ -106,9 +106,9 @@ export default async function Dashboard({ searchParams }: { searchParams: { welc
                 <tbody>
                   {bookings.slice(0, 10).map((b) => (
                     <tr key={b.id} className="border-t border-ink/5">
-                      <td className="p-3"><Link href={`/bookings/${b.id}`} className="font-semibold hover:text-magenta">{b.eventType} · {b.customer.name}</Link><div className="text-xs text-ink-mute">{fmtDate(b.eventDate)} · {b.code}</div></td>
+                      <td className="p-3"><Link href={`/bookings/${b.id}`} className="font-medium hover:text-magenta">{b.eventType} · {b.customer.name}</Link><div className="text-xs text-ink-mute">{fmtDate(b.eventDate)} · {b.code}</div></td>
                       <td className="p-3"><Status s={b.status} /></td>
-                      <td className="p-3 text-right font-semibold">{inr(net(b))}<div className="text-[11px] font-normal text-ink-mute">of {inr(b.totalAmount)}</div></td>
+                      <td className="p-3 text-right font-medium">{inr(net(b))}<div className="text-[11px] font-normal text-ink-mute">of {inr(b.totalAmount)}</div></td>
                     </tr>
                   ))}
                 </tbody>

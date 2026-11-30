@@ -33,11 +33,11 @@ export default async function Thread({ params }: { params: { id: string } }) {
   const dateDefault = (r?.eventDate ?? new Date(Date.now() + 30 * 86_400_000)).toISOString().slice(0, 10);
 
   return (
-    <div className="container-x py-6">
+    <div className="container-x py-3 sm:py-6">
       <AutoRefresh />
-      <div className="grid h-[calc(100vh-150px)] min-h-[560px] gap-4 lg:grid-cols-[320px_1fr]">
+      <div className="grid h-[calc(100dvh-210px)] min-h-[460px] gap-4 md:h-[calc(100dvh-150px)] lg:grid-cols-[320px_1fr]">
         <aside className="card hidden overflow-y-auto p-2 lg:block">
-          <div className="px-3 pb-2 pt-3 font-display text-lg font-bold">{isChoreo ? "Enquiries" : "Chats"}</div>
+          <div className="px-3 pb-2 pt-3 font-display text-lg">{isChoreo ? "Enquiries" : "Chats"}</div>
           <InboxList items={inbox} user={user} activeId={c.id} />
         </aside>
 
@@ -48,7 +48,7 @@ export default async function Thread({ params }: { params: { id: string } }) {
             <Avatar name={other.name} hue={other.hue} size={44} />
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2">
-                {isChoreo ? <span className="font-bold">{other.name}</span> : <Link href={`/choreographers/${c.profile.slug}`} className="font-bold hover:text-magenta">{other.name}</Link>}
+                {isChoreo ? <span className="font-medium">{other.name}</span> : <Link href={`/choreographers/${c.profile.slug}`} className="font-medium hover:text-magenta">{other.name}</Link>}
                 {!isChoreo && c.profile.status === "VERIFIED" && <VerifiedBadge small />}
               </div>
               <div className="truncate text-xs text-ink-mute">
@@ -56,14 +56,14 @@ export default async function Thread({ params }: { params: { id: string } }) {
               </div>
             </div>
             {booking ? (
-              <Link href={`/bookings/${booking.id}`} className="flex items-center gap-2 rounded-full bg-leaf-soft px-3 py-1.5 text-xs font-bold text-leaf">🔓 {booking.code} · <Status s={booking.status} /></Link>
+              <Link href={`/bookings/${booking.id}`} className="flex items-center gap-2 rounded-full border border-leaf/30 px-3 py-1.5 text-xs text-leaf">{booking.code} · <Status s={booking.status} /></Link>
             ) : (
-              <span className="rounded-full bg-violet-soft px-3 py-1.5 text-xs font-bold text-violet">🔒 Contacts hidden until advance</span>
+              <span className="hidden rounded-full border border-line px-3 py-1.5 text-xs text-ink-mute sm:inline">Contacts hidden until advance</span>
             )}
           </header>
 
           {/* messages */}
-          <div className="min-h-0 flex-1 space-y-3 overflow-y-auto bg-[linear-gradient(180deg,#FFF8F0,#fff)] p-4 sm:p-6">
+          <div className="min-h-0 flex-1 space-y-3 overflow-y-auto bg-cream p-4 sm:p-6">
             {c.messages.map((m) => {
               if (m.kind === "SYSTEM") return (
                 <div key={m.id} className="mx-auto max-w-md rounded-2xl bg-ink/[.04] px-4 py-2 text-center text-xs text-ink-mute">{m.body}</div>
@@ -75,10 +75,10 @@ export default async function Thread({ params }: { params: { id: string } }) {
                 const adv = Math.round((q.amount * q.advancePct) / 100);
                 return (
                   <div key={m.id} className={`flex ${mine ? "justify-end" : "justify-start"}`}>
-                    <div className="w-full max-w-sm overflow-hidden rounded-3xl border border-ink/10 bg-white shadow-lg">
-                      <div className="bg-rhythm p-4 text-white">
-                        <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-widest text-white/80"><span>Quote · {q.eventType}</span><Status s={q.status} /></div>
-                        <div className="mt-1 font-display text-4xl font-extrabold">{inr(q.amount)}</div>
+                    <div className="w-full max-w-sm overflow-hidden rounded-2xl border border-line bg-white">
+                      <div className="bg-ink p-4 text-white">
+                        <div className="flex items-center justify-between text-[11px] font-medium uppercase tracking-widest text-white/80"><span>Quote · {q.eventType}</span><Status s={q.status} /></div>
+                        <div className="mt-1 font-display text-5xl">{inr(q.amount)}</div>
                         <div className="text-xs text-white/80">for {fmtDate(q.eventDate)}</div>
                       </div>
                       <div className="space-y-3 p-4 text-sm">
@@ -91,7 +91,7 @@ export default async function Thread({ params }: { params: { id: string } }) {
                             <Link href={`/pay/${q.id}`} className="btn-primary">Pay {inr(adv)} &amp; book</Link>
                           </div>
                         )}
-                        {q.booking && <Link href={`/bookings/${q.booking.id}`} className="block text-center text-xs font-bold text-leaf">View booking {q.booking.code} →</Link>}
+                        {q.booking && <Link href={`/bookings/${q.booking.id}`} className="block text-center text-xs font-medium text-leaf">View booking {q.booking.code} →</Link>}
                       </div>
                     </div>
                   </div>
@@ -100,10 +100,10 @@ export default async function Thread({ params }: { params: { id: string } }) {
               return (
                 <div key={m.id} className={`flex items-end gap-2 ${mine ? "justify-end" : "justify-start"}`}>
                   {!mine && m.sender && <Avatar name={m.sender.name} hue={m.sender.hue} size={28} />}
-                  <div className={`max-w-[78%] rounded-3xl px-4 py-2.5 text-[15px] ${mine ? "rounded-br-md bg-ink text-white" : "rounded-bl-md border border-ink/[.06] bg-white"}`}>
+                  <div className={`max-w-[78%] rounded-3xl px-4 py-2.5 text-[15px] ${mine ? "rounded-br-md bg-ink text-white" : "rounded-bl-md border border-line bg-white"}`}>
                     <div className="whitespace-pre-wrap break-words">{m.body}</div>
                     <div className={`mt-1 flex items-center gap-1 text-[10px] ${mine ? "text-white/50" : "text-ink-mute"}`}>
-                      {fmtTime(m.createdAt)}{m.masked && <span title="Contact info hidden to keep the booking on-platform">· 🔒 contact hidden</span>}
+                      {fmtTime(m.createdAt)}{m.masked && <span title="Contact info hidden to keep the booking on-platform">· contact hidden</span>}
                     </div>
                   </div>
                 </div>
@@ -116,8 +116,8 @@ export default async function Thread({ params }: { params: { id: string } }) {
           <footer className="space-y-3 border-t border-ink/5 p-3 sm:p-4">
             {isChoreo && !booking && (
               <details className="group rounded-2xl border border-ink/10 bg-cream">
-                <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-2.5 text-sm font-bold">
-                  <span>💸 Send a quote</span><span className="text-ink-mute transition group-open:rotate-180">⌄</span>
+                <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-2.5 text-sm font-medium">
+                  <span>Send a quote</span><span className="text-ink-mute transition group-open:rotate-180">⌄</span>
                 </summary>
                 <form action={sendQuote} className="grid gap-3 p-4 pt-0 sm:grid-cols-2">
                   <input type="hidden" name="conversationId" value={c.id} />

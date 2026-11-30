@@ -23,15 +23,14 @@ export default async function RequirementPage({ params }: { params: { id: string
   return (
     <div className="container-x py-12">
       <div className="card relative mb-10 overflow-hidden p-6 sm:p-8">
-        <div className="absolute inset-y-0 right-0 w-1/2 bg-rhythm-soft [mask-image:linear-gradient(to_left,black,transparent)]" />
         <div className="relative flex flex-wrap items-start justify-between gap-4">
           <div>
             <div className="eyebrow">Your requirement</div>
-            <h1 className="h-display mt-2 text-4xl sm:text-5xl">{r.eventType} · {fmtDate(r.eventDate)}</h1>
+            <h1 className="h-display mt-2 text-[40px] sm:text-6xl">{r.eventType} · {fmtDate(r.eventDate)}</h1>
             <div className="mt-3 flex flex-wrap gap-2 text-sm">
-              <span className="chip">📍 {r.locality}</span>
-              <span className="chip">💃 {r.dancers} dancers</span>
-              <span className="chip">💰 {inr(r.budgetMin)}–{inr(r.budgetMax)}</span>
+              <span className="chip">{r.locality}</span>
+              <span className="chip">{r.dancers} dancers</span>
+              <span className="chip">{inr(r.budgetMin)}–{inr(r.budgetMax)}</span>
               {r.styles.map((s) => <span key={s} className="chip">{s}</span>)}
             </div>
             {r.notes && <p className="mt-3 max-w-2xl text-sm text-ink-mute">&ldquo;{r.notes}&rdquo;</p>}
@@ -45,12 +44,12 @@ export default async function RequirementPage({ params }: { params: { id: string
 
       <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 className="h-display text-3xl">Your top {r.matches.length} matches</h2>
+          <h2 className="h-display text-4xl">Your top {r.matches.length} matches</h2>
           <p className="mt-1 text-sm text-ink-mute">Ranked on style, event type, distance, budget fit and verified reviews.</p>
         </div>
         <Link href="/choreographers" className="btn-ghost btn-sm">Browse everyone instead</Link>
       </div>
-      <div className="stagger grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="stagger grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
         {r.matches.map((m) => (
           <ChoreoCard key={m.id} p={m.profile} reasons={m.reasons} score={m.score}>
             <form action={startChat} className="mt-4 grid grid-cols-2 gap-2">

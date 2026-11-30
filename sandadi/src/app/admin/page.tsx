@@ -46,16 +46,16 @@ export default async function Admin() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <div className="eyebrow">SANDADI Ops</div>
-          <h1 className="h-display text-5xl">Admin panel</h1>
+          <h1 className="h-display mt-2 text-5xl sm:text-6xl">Admin panel</h1>
         </div>
         <form action={resetDemo}><Submit className="btn-ghost btn-sm" pending="Resetting…">↺ Reset demo data</Submit></form>
       </div>
 
       <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4">
         {metrics.map(([k, v, s], i) => (
-          <div key={k} className={`rounded-3xl p-5 ${i === 0 ? "bg-rhythm text-white" : "card"}`}>
-            <div className={`text-xs font-semibold ${i === 0 ? "text-white/80" : "text-ink-mute"}`}>{k}</div>
-            <div className="mt-1 font-display text-3xl font-extrabold">{v}</div>
+          <div key={k} className={`rounded-2xl p-5 ${i === 0 ? "bg-ink text-white" : "card"}`}>
+            <div className={`text-xs font-medium ${i === 0 ? "text-white/80" : "text-ink-mute"}`}>{k}</div>
+            <div className="mt-1 font-display text-4xl">{v}</div>
             <div className={`text-xs ${i === 0 ? "text-white/80" : "text-ink-mute"}`}>{s}</div>
           </div>
         ))}
@@ -71,7 +71,7 @@ export default async function Admin() {
               <div>
                 <div className="flex items-center gap-3">
                   <Avatar name={p.user.name} hue={p.user.hue} photo={p.user.photo} size={52} />
-                  <div><div className="font-display text-xl font-bold">{p.user.name}</div><div className="text-sm text-ink-mute">{p.headline}</div></div>
+                  <div><div className="font-display text-xl">{p.user.name}</div><div className="text-sm text-ink-mute">{p.headline}</div></div>
                 </div>
                 <dl className="mt-4 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
                   {[
@@ -85,7 +85,7 @@ export default async function Admin() {
               </div>
               <form action={reviewProfile} className="flex flex-col gap-3 rounded-2xl bg-ink/[.03] p-4">
                 <input type="hidden" name="profileId" value={p.id} />
-                <div className="text-xs font-bold uppercase tracking-wider text-ink-mute">Checklist</div>
+                <div className="text-xs font-medium uppercase tracking-wider text-ink-mute">Checklist</div>
                 {["Identity matches face photo", "Instagram is genuine & active", "Past work is authentic", "Video call completed", "Reference 1 confirmed", "Reference 2 confirmed"].map((c) => (
                   <label key={c} className="flex items-center gap-2 text-sm"><input type="checkbox" className="accent-[#0F9D6B]" />{c}</label>
                 ))}
@@ -145,7 +145,7 @@ export default async function Admin() {
                     <td className="p-3">{b.customer.name}</td>
                     <td className="p-3">{b.profile.user.name}</td>
                     <td className="p-3"><Status s={b.status} /></td>
-                    <td className="p-3 text-right font-semibold">{inr(b.totalAmount)}</td>
+                    <td className="p-3 text-right font-medium">{inr(b.totalAmount)}</td>
                     <td className="p-3 text-right">{inr(collected)}</td>
                   </tr>
                 );
