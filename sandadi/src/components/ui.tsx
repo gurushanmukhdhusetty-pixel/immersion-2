@@ -79,7 +79,7 @@ export function WorkTile({ title, caption, hue, kind, imageData, className = "" 
         </span>
       )}
       <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/50 to-transparent p-3 text-white">
-        <div className="text-sm font-semibold leading-tight">{title}</div>
+        <div className="truncate text-sm font-semibold leading-tight">{title}</div>
         <div className="truncate text-[11px] opacity-85">{caption}</div>
       </figcaption>
     </figure>

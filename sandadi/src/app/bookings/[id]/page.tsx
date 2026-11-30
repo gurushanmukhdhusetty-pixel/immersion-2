@@ -61,12 +61,12 @@ export default async function BookingPage({ params, searchParams }: { params: { 
       <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_380px] [&>*]:min-w-0">
         <div className="space-y-6">
           {/* timeline */}
-          <ol className="card grid gap-0 p-6 sm:grid-cols-5">
+          <ol className="card grid gap-0 p-5 sm:p-6 lg:grid-cols-5">
             {steps.map((s, i) => (
-              <li key={s.t} className="relative flex gap-3 pb-5 sm:block sm:pb-0 sm:pr-3">
+              <li key={s.t} className="relative flex gap-3 pb-5 lg:block lg:pb-0 lg:pr-3">
                 <span className={`relative z-10 grid h-8 w-8 shrink-0 place-items-center rounded-full text-sm font-medium ${s.done ? "bg-brand text-white" : "border border-line bg-white text-ink-mute"}`}>{s.done ? "✓" : i + 1}</span>
-                {i < steps.length - 1 && <span className={`absolute left-4 top-8 h-full w-0.5 sm:left-8 sm:top-4 sm:h-0.5 sm:w-full ${s.done ? "bg-brand" : "bg-line"}`} />}
-                <div className="sm:mt-3"><div className="text-sm font-medium leading-tight">{s.t}</div><div className="text-xs text-ink-mute">{s.when}</div></div>
+                {i < steps.length - 1 && <span className={`absolute left-4 top-8 h-full w-0.5 lg:left-8 lg:top-4 lg:h-0.5 lg:w-[calc(100%-2rem)] ${s.done ? "bg-brand" : "bg-line"}`} />}
+                <div className="min-w-0 lg:mt-3"><div className="text-sm font-medium leading-tight">{s.t}</div><div className="text-xs text-ink-mute">{s.when}</div></div>
               </li>
             ))}
           </ol>

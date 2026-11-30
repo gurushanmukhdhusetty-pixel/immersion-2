@@ -54,7 +54,7 @@ export default async function Profile({ params, searchParams }: { params: { slug
               ["Experience", `${p.experienceYears} yrs`],
               ["Team", `${p.teamSize} ${p.teamSize > 1 ? "people" : "person"}`],
             ].map(([k, v]) => (
-              <div key={k} className="card p-4"><div className="text-xs text-ink-mute">{k}</div><div className="font-display text-3xl">{v}</div></div>
+              <div key={k} className="card p-4"><div className="text-xs text-ink-mute">{k}</div><div className="font-display text-xl sm:text-2xl">{v}</div></div>
             ))}
           </div>
 
@@ -115,7 +115,7 @@ export default async function Profile({ params, searchParams }: { params: { slug
         </div>
 
         <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
-          <div className="card p-6">
+          <div className="card p-5 sm:p-6">
             <div className="text-xs font-medium text-ink-mute">Packages from</div>
             <div className="font-display text-4xl">{inr(p.startingPrice)}</div>
             <p className="mt-1 text-xs text-ink-mute">The final price is agreed in chat. You pay a 20–30% advance on SANDADI to confirm.</p>
@@ -130,14 +130,14 @@ export default async function Profile({ params, searchParams }: { params: { slug
               </form>
             )}
           </div>
-          <div className="card p-6">
+          <div className="card p-5 sm:p-6">
             <div className="flex items-center justify-between">
               <div className="font-display text-lg">Contact details</div>
               <span className="text-xs text-ink-mute">{unlocked ? "Unlocked" : "Locked"}</span>
             </div>
             <dl className="mt-3 space-y-2 text-sm">
               {contact.map(([k, real, masked]) => (
-                <div key={k} className="flex justify-between gap-2"><dt className="text-ink-mute">{k}</dt><dd className={`font-mono ${unlocked ? "font-medium" : "blur-[3px] select-none"}`}>{unlocked ? real : masked}</dd></div>
+                <div key={k} className="flex justify-between gap-3"><dt className="shrink-0 text-ink-mute">{k}</dt><dd className={`min-w-0 break-all text-right font-mono ${unlocked ? "font-medium" : "blur-[3px] select-none"}`}>{unlocked ? real : masked}</dd></div>
               ))}
             </dl>
             {!unlocked && <p className="mt-3 rounded-xl bg-cream px-3 py-2 text-xs text-ink-soft">Contact details unlock once your advance is paid. This keeps both of you protected.</p>}

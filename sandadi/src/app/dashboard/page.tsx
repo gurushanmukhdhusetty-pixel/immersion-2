@@ -66,9 +66,9 @@ export default async function Dashboard({ searchParams }: { searchParams: { welc
           ["Earned (net)", inr(earned), `${done.length} completed`],
           ["Commission paid", inr(commission), "only on bookings"],
         ].map(([k, v, s], i) => (
-          <div key={k} className={`rounded-2xl p-5 ${i === 3 ? "bg-brand text-white" : "card"}`}>
+          <div key={k} className={`rounded-2xl p-4 sm:p-5 ${i === 3 ? "bg-brand text-white" : "card"}`}>
             <div className={`text-xs font-medium ${i === 3 ? "text-white/60" : "text-ink-mute"}`}>{k}</div>
-            <div className="mt-1 font-display text-3xl">{v}</div>
+            <div className="mt-1 font-display text-xl min-[380px]:text-2xl sm:text-3xl">{v}</div>
             <div className={`text-xs ${i === 3 ? "text-white/60" : "text-ink-mute"}`}>{s}</div>
           </div>
         ))}
@@ -89,7 +89,7 @@ export default async function Dashboard({ searchParams }: { searchParams: { welc
                       <div className="flex items-center gap-2 text-sm font-medium">{c.customer.name}{needsReply && <span className="rounded-full bg-accent px-2 py-0.5 text-[10px] font-normal text-white">Reply</span>}</div>
                       <div className="truncate text-xs text-ink-mute">{c.requirement ? `${c.requirement.eventType} · ${fmtShort(c.requirement.eventDate)} · ${c.requirement.dancers} dancers · ${inr(c.requirement.budgetMin)}–${inr(c.requirement.budgetMax)}` : "General enquiry"}</div>
                     </div>
-                    {q ? <Status s={q.status} /> : <span className="text-xs font-medium text-magenta">Send quote →</span>}
+                    <span className="shrink-0">{q ? <Status s={q.status} /> : <span className="text-xs font-medium text-brand">Quote →</span>}</span>
                   </Link>
                 );
               })}

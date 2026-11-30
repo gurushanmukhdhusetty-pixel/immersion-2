@@ -37,7 +37,7 @@ export default async function Home({ searchParams }: { searchParams: { waitlist?
             <span className="inline-flex items-center gap-2 rounded-full bg-brand-soft px-3 py-1 text-xs font-semibold text-brand">
               <span className="h-1.5 w-1.5 rounded-full bg-gold" /> Now live in Hyderabad
             </span>
-            <h1 className="h-display mt-4 text-[40px] sm:text-6xl">Book the right choreographer for every celebration.</h1>
+            <h1 className="h-display mt-4 text-[34px] min-[380px]:text-[40px] sm:text-6xl">Book the right choreographer for every celebration.</h1>
             <p className="mt-4 text-lg text-ink-soft">Verified choreographers for Sangeeth, weddings and family performances. Compare real work, chat safely and confirm with a small advance.</p>
           </div>
 
@@ -75,7 +75,7 @@ export default async function Home({ searchParams }: { searchParams: { waitlist?
         <div className="mt-6 grid gap-4 md:grid-cols-3">
           <Link href="/post" className="card group flex flex-col p-6 transition hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-lift">
             <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand text-white">{icon("M12 3v4M8 21l2-7-3-3 5-4 5 4-3 3 2 7")}</span>
-            <div className="mt-5 flex items-center gap-2"><span className="font-display text-lg">Choreographers</span><span className="rounded-full bg-leaf-soft px-2 py-0.5 text-[10px] font-bold uppercase text-leaf">Live</span></div>
+            <div className="mt-5 flex flex-wrap items-center gap-2"><span className="font-display text-lg">Choreographers</span><span className="rounded-full bg-leaf-soft px-2 py-0.5 text-[10px] font-bold uppercase text-leaf">Live</span></div>
             <p className="mt-1 text-sm text-ink-mute">Sangeeth, wedding, couple and family dances.</p>
             <span className="mt-5 text-sm font-semibold text-brand">Get matched →</span>
           </Link>
@@ -85,7 +85,7 @@ export default async function Home({ searchParams }: { searchParams: { waitlist?
           ].map((c) => (
             <div key={c.t} className="flex flex-col rounded-2xl border border-line bg-white/50 p-6">
               <span className="grid h-11 w-11 place-items-center rounded-xl bg-cream-deep text-ink-mute">{icon(c.i)}</span>
-              <div className="mt-5 flex items-center gap-2"><span className="font-display text-lg text-ink-soft">{c.t}</span></div>
+              <div className="mt-5 flex flex-wrap items-center gap-2"><span className="font-display text-lg text-ink-soft">{c.t}</span></div>
               <p className="mt-1 text-sm text-ink-mute">{c.d}</p>
               <form action={joinWaitlist} className="mt-5 flex gap-2">
                 <input type="hidden" name="category" value={c.t} />

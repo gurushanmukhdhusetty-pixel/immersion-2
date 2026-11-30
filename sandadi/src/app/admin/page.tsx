@@ -51,11 +51,11 @@ export default async function Admin() {
         <form action={resetDemo}><Submit className="btn-ghost btn-sm" pending="Resetting…">↺ Reset demo data</Submit></form>
       </div>
 
-      <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4">
+      <div className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
         {metrics.map(([k, v, s], i) => (
-          <div key={k} className={`rounded-2xl p-5 ${i === 0 ? "bg-brand text-white" : "card"}`}>
+          <div key={k} className={`rounded-2xl p-4 sm:p-5 ${i === 0 ? "bg-brand text-white" : "card"}`}>
             <div className={`text-xs font-medium ${i === 0 ? "text-white/80" : "text-ink-mute"}`}>{k}</div>
-            <div className="mt-1 font-display text-3xl">{v}</div>
+            <div className="mt-1 font-display text-lg min-[380px]:text-2xl sm:text-3xl">{v}</div>
             <div className={`text-xs ${i === 0 ? "text-white/80" : "text-ink-mute"}`}>{s}</div>
           </div>
         ))}
@@ -81,7 +81,7 @@ export default async function Admin() {
                   <div className="sm:col-span-2"><dt className="text-xs text-ink-mute">Past work</dt><dd>{p.pastWork}</dd></div>
                   <div className="sm:col-span-2"><dt className="text-xs text-ink-mute">Client references</dt><dd>{p.clientReferences.join(" · ") || "—"}</dd></div>
                 </dl>
-                {p.portfolio.length > 0 && <div className="mt-4 grid grid-cols-4 gap-2">{p.portfolio.slice(0, 4).map((w) => <WorkTile key={w.id} {...w} className="aspect-square" />)}</div>}
+                {p.portfolio.length > 0 && <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">{p.portfolio.slice(0, 4).map((w) => <WorkTile key={w.id} {...w} className="aspect-square" />)}</div>}
               </div>
               <form action={reviewProfile} className="flex flex-col gap-3 rounded-2xl bg-ink/[.03] p-4">
                 <input type="hidden" name="profileId" value={p.id} />
