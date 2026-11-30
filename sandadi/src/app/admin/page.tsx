@@ -46,16 +46,16 @@ export default async function Admin() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <div className="eyebrow">SANDADI Ops</div>
-          <h1 className="h-display mt-2 text-5xl sm:text-6xl">Admin panel</h1>
+          <h1 className="h-display mt-2 text-4xl sm:text-5xl">Admin panel</h1>
         </div>
         <form action={resetDemo}><Submit className="btn-ghost btn-sm" pending="Resetting…">↺ Reset demo data</Submit></form>
       </div>
 
       <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4">
         {metrics.map(([k, v, s], i) => (
-          <div key={k} className={`rounded-2xl p-5 ${i === 0 ? "bg-ink text-white" : "card"}`}>
+          <div key={k} className={`rounded-2xl p-5 ${i === 0 ? "bg-brand text-white" : "card"}`}>
             <div className={`text-xs font-medium ${i === 0 ? "text-white/80" : "text-ink-mute"}`}>{k}</div>
-            <div className="mt-1 font-display text-4xl">{v}</div>
+            <div className="mt-1 font-display text-3xl">{v}</div>
             <div className={`text-xs ${i === 0 ? "text-white/80" : "text-ink-mute"}`}>{s}</div>
           </div>
         ))}

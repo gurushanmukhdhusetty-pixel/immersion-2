@@ -27,8 +27,8 @@ export default async function Dashboard({ searchParams }: { searchParams: { welc
   return (
     <div className="container-x py-10">
       {searchParams.welcome && (
-        <div className="mb-6 animate-rise rounded-2xl bg-ink p-6 text-white">
-          <div className="font-display text-4xl">Welcome, {user.name.split(" ")[0]}.</div>
+        <div className="mb-6 animate-rise rounded-2xl bg-brand p-6 text-white">
+          <div className="font-display text-3xl">Welcome, {user.name.split(" ")[0]}.</div>
           <p className="mt-2 text-white/70">Your profile has been submitted. Our team will check your identity, Instagram and past work, schedule a short video call and contact your two client references.</p>
         </div>
       )}
@@ -38,7 +38,7 @@ export default async function Dashboard({ searchParams }: { searchParams: { welc
           <Avatar name={user.name} hue={user.hue} photo={user.photo} size={64} />
           <div>
             <div className="eyebrow">Choreographer dashboard</div>
-            <h1 className="h-display text-4xl">{user.name}</h1>
+            <h1 className="h-display text-3xl">{user.name}</h1>
             <div className="mt-1 flex items-center gap-2"><Status s={p.status} /><Stars value={p.ratingAvg} count={p.reviewCount} /></div>
           </div>
         </div>
@@ -51,7 +51,7 @@ export default async function Dashboard({ searchParams }: { searchParams: { welc
           {p.adminNote && <p className="mt-1 text-sm text-flame">Note from SANDADI: {p.adminNote}</p>}
           <ol className="mt-4 grid gap-3 sm:grid-cols-4">
             {["Profile & past work submitted", "Identity & Instagram check", "Short video call", "Two client references"].map((s, i) => (
-              <li key={s} className={`rounded-2xl p-4 text-sm ${i === 0 ? "bg-leaf-soft text-leaf" : "bg-ink/[.03] text-ink-mute"}`}><b className="block font-display text-2xl font-normal">{i === 0 ? "✓" : `0${i + 1}`}</b>{s}</li>
+              <li key={s} className={`rounded-2xl p-4 text-sm ${i === 0 ? "bg-leaf-soft text-leaf" : "bg-ink/[.03] text-ink-mute"}`}><b className="block font-display text-lg">{i === 0 ? "✓" : i + 1}</b>{s}</li>
             ))}
           </ol>
           <p className="mt-3 text-xs text-ink-mute">Demo tip: switch to <b>Admin</b> in the top bar to approve this profile.</p>
@@ -66,9 +66,9 @@ export default async function Dashboard({ searchParams }: { searchParams: { welc
           ["Earned (net)", inr(earned), `${done.length} completed`],
           ["Commission paid", inr(commission), "only on bookings"],
         ].map(([k, v, s], i) => (
-          <div key={k} className={`rounded-3xl p-5 ${i === 3 ? "bg-ink text-white" : "card"}`}>
+          <div key={k} className={`rounded-2xl p-5 ${i === 3 ? "bg-brand text-white" : "card"}`}>
             <div className={`text-xs font-medium ${i === 3 ? "text-white/60" : "text-ink-mute"}`}>{k}</div>
-            <div className="mt-1 font-display text-4xl">{v}</div>
+            <div className="mt-1 font-display text-3xl">{v}</div>
             <div className={`text-xs ${i === 3 ? "text-white/60" : "text-ink-mute"}`}>{s}</div>
           </div>
         ))}

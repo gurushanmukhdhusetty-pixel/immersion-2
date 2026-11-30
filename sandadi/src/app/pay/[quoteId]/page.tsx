@@ -32,13 +32,13 @@ export default async function Pay({ params }: { params: { quoteId: string } }) {
           <div className="eyebrow">Secure checkout</div>
           <span className="text-[11px] text-ink-mute">Simulated · no real money</span>
         </div>
-        <h1 className="h-display mt-2 text-4xl">Pay advance &amp; confirm</h1>
+        <h1 className="h-display mt-2 text-3xl">Pay advance &amp; confirm</h1>
         <p className="mt-2 text-sm text-ink-mute">The advance is held by SANDADI and released to {p.user.name.split(" ")[0]} after your event. Cancel more than 15 days before the event for a full refund (draft policy).</p>
         <fieldset className="mt-6 space-y-2">
           <legend className="label">Payment method</legend>
           {METHODS.map(([v, t, d], i) => (
-            <label key={v} className="flex cursor-pointer items-center gap-3 rounded-2xl border border-ink/10 p-4 transition has-[:checked]:border-ink">
-              <input type="radio" name="method" value={v} defaultChecked={i === 0} className="accent-[#151515]" />
+            <label key={v} className="flex cursor-pointer items-center gap-3 rounded-2xl border border-ink/10 p-4 transition has-[:checked]:border-brand has-[:checked]:bg-brand-soft/50">
+              <input type="radio" name="method" value={v} defaultChecked={i === 0} className="accent-[#3A2A8C]" />
               <div className="flex-1"><div className="font-medium">{t}</div><div className="text-xs text-ink-mute">{d}</div></div>
               {v === "UPI" && <span className="text-[10px] uppercase tracking-wider text-leaf">Fastest</span>}
             </label>

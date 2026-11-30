@@ -21,7 +21,7 @@ export default async function Bookings() {
     <div className="container-x py-12">
       <PageHead eyebrow={`Hi ${user.name.split(" ")[0]}`} title="Your celebrations" />
       {needsAction.length > 0 && (
-        <div className="mb-8 rounded-2xl border border-ink">
+        <div className="mb-8 rounded-2xl border border-gold/40 bg-gold-soft">
           <div className="p-5">
             <div className="font-display text-lg">Needs your attention</div>
             <ul className="mt-2 space-y-2">
@@ -36,22 +36,22 @@ export default async function Bookings() {
         </div>
       )}
 
-      <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr]">
+      <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr] [&>*]:min-w-0">
         <section>
           <h2 className="h-display mb-4 text-2xl">Bookings</h2>
           {bookings.length ? (
             <div className="space-y-3">
               {bookings.map((b) => (
-                <Link key={b.id} href={`/bookings/${b.id}`} className="card flex items-center gap-4 p-4 transition hover:-translate-y-0.5">
+                <Link key={b.id} href={`/bookings/${b.id}`} className="card flex items-center gap-3 p-3 transition hover:-translate-y-0.5 sm:gap-4 sm:p-4">
                   <div className="grid w-16 shrink-0 place-items-center rounded-2xl bg-ink py-2 text-white">
                     <span className="text-[10px] font-medium uppercase tracking-wider text-white/60">{new Date(b.eventDate).toLocaleString("en-IN", { month: "short" })}</span>
                     <span className="font-display text-3xl leading-none">{new Date(b.eventDate).getDate()}</span>
                   </div>
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2"><span className="font-medium">{b.eventType}</span><Status s={b.status} /></div>
-                    <div className="mt-0.5 flex items-center gap-2 text-sm text-ink-mute"><Avatar name={b.profile.user.name} hue={b.profile.user.hue} size={20} />{b.profile.user.name} · {b.code}</div>
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1"><span className="font-medium">{b.eventType}</span><Status s={b.status} /></div>
+                    <div className="mt-0.5 flex min-w-0 items-center gap-2 text-sm text-ink-mute"><Avatar name={b.profile.user.name} hue={b.profile.user.hue} size={20} /><span className="truncate">{b.profile.user.name}</span></div>
                   </div>
-                  <div className="text-right text-sm"><div className="font-display text-lg">{inr(b.totalAmount)}</div><div className="text-xs text-ink-mute">{fmtDate(b.eventDate)}</div></div>
+                  <div className="shrink-0 text-right text-sm"><div className="font-display text-base">{inr(b.totalAmount)}</div><div className="text-xs text-ink-mute">{b.code}</div></div>
                 </Link>
               ))}
             </div>

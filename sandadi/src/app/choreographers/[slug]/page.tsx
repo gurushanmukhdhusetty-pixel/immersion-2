@@ -40,7 +40,7 @@ export default async function Profile({ params, searchParams }: { params: { slug
             {p.status === "VERIFIED" ? <VerifiedBadge /> : <Status s={p.status} />}
             <span className="text-ink-mute">Replies in ~{p.responseMins} min</span>
           </div>
-          <h1 className="h-display mt-2 text-5xl sm:text-7xl">{p.user.name}</h1>
+          <h1 className="h-display mt-2 text-4xl sm:text-5xl">{p.user.name}</h1>
           <p className="mt-2 max-w-2xl text-lg text-ink-soft">{p.headline}</p>
         </div>
       </section>
@@ -54,7 +54,7 @@ export default async function Profile({ params, searchParams }: { params: { slug
               ["Experience", `${p.experienceYears} yrs`],
               ["Team", `${p.teamSize} ${p.teamSize > 1 ? "people" : "person"}`],
             ].map(([k, v]) => (
-              <div key={k} className="border-t border-ink pt-3"><div className="text-xs text-ink-mute">{k}</div><div className="font-display text-3xl">{v}</div></div>
+              <div key={k} className="card p-4"><div className="text-xs text-ink-mute">{k}</div><div className="font-display text-3xl">{v}</div></div>
             ))}
           </div>
 
@@ -117,7 +117,7 @@ export default async function Profile({ params, searchParams }: { params: { slug
         <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
           <div className="card p-6">
             <div className="text-xs font-medium text-ink-mute">Packages from</div>
-            <div className="font-display text-5xl">{inr(p.startingPrice)}</div>
+            <div className="font-display text-4xl">{inr(p.startingPrice)}</div>
             <p className="mt-1 text-xs text-ink-mute">The final price is agreed in chat. You pay a 20–30% advance on SANDADI to confirm.</p>
             {isOwner ? (
               <Link href="/dashboard" className="btn-dark mt-5 w-full">Go to dashboard</Link>

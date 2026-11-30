@@ -17,8 +17,8 @@ function Section({ n, title, children }: { n: number; title: string; children: R
   return (
     <section className="card p-6 sm:p-8">
       <div className="mb-5 flex items-center gap-3">
-        <span className="font-display text-2xl text-accent">0{n}</span>
-        <h2 className="font-display text-3xl">{title}</h2>
+        <span className="grid h-8 w-8 place-items-center rounded-full bg-brand-soft font-display text-sm text-brand">{n}</span>
+        <h2 className="font-display text-lg">{title}</h2>
       </div>
       {children}
     </section>
@@ -81,7 +81,7 @@ export default async function Join({ searchParams }: { searchParams: { err?: str
             <label><span className="label">Alternate email *</span><input name="emailAlt" type="email" required className="input" /></label>
           </div>
           <label className="mt-5 flex items-start gap-3 rounded-2xl bg-ink/[.03] p-4 text-sm">
-            <input type="checkbox" name="authentic" className="mt-1 accent-[#151515]" required />
+            <input type="checkbox" name="authentic" className="mt-1 accent-[#3A2A8C]" required />
             <span>I confirm my previous work is real, my experience is honestly stated, my contact details are valid, and nothing is AI-generated and shown as real. I understand fake profiles are removed. I consent to SANDADI processing my data under India&apos;s DPDP Act.</span>
           </label>
         </Section>

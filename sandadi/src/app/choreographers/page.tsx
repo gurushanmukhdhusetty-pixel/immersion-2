@@ -38,9 +38,9 @@ export default async function Browse({ searchParams }: { searchParams: { q?: str
         <div className="flex flex-wrap items-center gap-2 px-1 sm:col-span-full">
           <span className="text-xs font-medium text-ink-mute">Budget up to:</span>
           {[15000, 25000, 40000, 60000].map((m) => (
-            <Link key={m} href={{ query: { ...searchParams, max: String(m) } }} className={`chip !py-1.5 ${max === String(m) ? "!border-ink !bg-ink !text-white" : ""}`}>₹{(m / 1000).toFixed(0)}k</Link>
+            <Link key={m} href={{ query: { ...searchParams, max: String(m) } }} className={`chip !py-1.5 ${max === String(m) ? "!bg-brand !text-white" : ""}`}>₹{(m / 1000).toFixed(0)}k</Link>
           ))}
-          {(q || style || event || zone || max) && <Link href="/choreographers" className="text-xs text-accent underline">Clear filters</Link>}
+          {(q || style || event || zone || max) && <Link href="/choreographers" className="text-xs font-semibold text-brand">Clear filters</Link>}
         </div>
       </form>
 

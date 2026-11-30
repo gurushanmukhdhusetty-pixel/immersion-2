@@ -66,7 +66,8 @@ export function TabBar({ tabs }: { tabs: { href: string; label: string; icon: st
       <div className="mx-auto flex max-w-md">
         {tabs.map((t) => (
           <Link key={t.href} href={t.href} aria-current={active(t.href) ? "page" : undefined}
-            className={`flex flex-1 flex-col items-center gap-0.5 py-2.5 text-[10px] transition ${active(t.href) ? "text-ink" : "text-ink-mute"}`}>
+            className={`relative flex flex-1 flex-col items-center gap-0.5 py-2 text-[10px] font-medium transition ${active(t.href) ? "text-brand" : "text-ink-mute"}`}>
+            {active(t.href) && <span className="absolute top-0 h-0.5 w-8 rounded-full bg-brand" />}
             <svg viewBox="0 0 24 24" className="h-[22px] w-[22px]" fill="none" stroke="currentColor" strokeWidth={active(t.href) ? 2 : 1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={t.icon} /></svg>
             {t.label}
           </Link>
@@ -81,8 +82,26 @@ export function NavLinks({ tabs }: { tabs: { href: string; label: string }[] }) 
   return (
     <>
       {tabs.map((t) => (
-        <Link key={t.href} href={t.href} className={`text-sm transition hover:text-ink ${path.startsWith(t.href) ? "text-ink underline decoration-accent decoration-2 underline-offset-[6px]" : "text-ink-soft"}`}>{t.label}</Link>
+        <Link key={t.href} href={t.href} className={`text-sm font-medium transition hover:text-brand ${path.startsWith(t.href) ? "text-brand" : "text-ink-soft"}`}>{t.label}</Link>
       ))}
     </>
   );
+}
+
+/** Closes any open <details data-menu> when clicking outside it or pressing Escape. */
+export function MenuCloser() {
+  const path = usePathname();
+  useEffect(() => {
+    document.querySelectorAll<HTMLDetailsElement>("details[data-menu][open]").forEach((d) => (d.open = false));
+  }, [path]);
+  useEffect(() => {
+    const close = (except?: EventTarget | null) =>
+      document.querySelectorAll<HTMLDetailsElement>("details[data-menu][open]").forEach((d) => { if (!except || !d.contains(except as Node)) d.open = false; });
+    const onDown = (e: PointerEvent) => close(e.target);
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") close(); };
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => { document.removeEventListener("pointerdown", onDown); document.removeEventListener("keydown", onKey); };
+  }, []);
+  return null;
 }

@@ -41,8 +41,8 @@ export default async function BookingPage({ params, searchParams }: { params: { 
   return (
     <div className="container-x py-10">
       {searchParams.paid && (
-        <div className="mb-8 animate-rise rounded-2xl bg-ink p-6 text-white sm:p-8">
-          <div className="font-display text-4xl">You&apos;re booked.</div>
+        <div className="mb-8 animate-rise rounded-2xl bg-brand p-6 text-white sm:p-8">
+          <div className="font-display text-3xl">You&apos;re booked.</div>
           <p className="mt-2 text-white/70">Advance of {inr(b.advanceAmount)} received. {b.profile.user.name.split(" ")[0]}&apos;s contact details are now unlocked below.</p>
         </div>
       )}
@@ -52,20 +52,20 @@ export default async function BookingPage({ params, searchParams }: { params: { 
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <div className="eyebrow">Booking {b.code}</div>
-          <h1 className="h-display mt-2 text-[40px] sm:text-6xl">{b.eventType} · {fmtDate(b.eventDate)}</h1>
+          <h1 className="h-display mt-2 text-3xl sm:text-5xl">{b.eventType} · {fmtDate(b.eventDate)}</h1>
           <p className="mt-2 max-w-2xl text-ink-mute">{b.details}</p>
         </div>
         <Status s={b.status} />
       </div>
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_380px]">
+      <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_380px] [&>*]:min-w-0">
         <div className="space-y-6">
           {/* timeline */}
           <ol className="card grid gap-0 p-6 sm:grid-cols-5">
             {steps.map((s, i) => (
               <li key={s.t} className="relative flex gap-3 pb-5 sm:block sm:pb-0 sm:pr-3">
-                <span className={`relative z-10 grid h-8 w-8 shrink-0 place-items-center rounded-full text-sm font-medium ${s.done ? "bg-ink text-white" : "border border-line bg-white text-ink-mute"}`}>{s.done ? "✓" : i + 1}</span>
-                {i < steps.length - 1 && <span className={`absolute left-4 top-8 h-full w-0.5 sm:left-8 sm:top-4 sm:h-0.5 sm:w-full ${s.done ? "bg-ink" : "bg-line"}`} />}
+                <span className={`relative z-10 grid h-8 w-8 shrink-0 place-items-center rounded-full text-sm font-medium ${s.done ? "bg-brand text-white" : "border border-line bg-white text-ink-mute"}`}>{s.done ? "✓" : i + 1}</span>
+                {i < steps.length - 1 && <span className={`absolute left-4 top-8 h-full w-0.5 sm:left-8 sm:top-4 sm:h-0.5 sm:w-full ${s.done ? "bg-brand" : "bg-line"}`} />}
                 <div className="sm:mt-3"><div className="text-sm font-medium leading-tight">{s.t}</div><div className="text-xs text-ink-mute">{s.when}</div></div>
               </li>
             ))}

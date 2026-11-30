@@ -76,9 +76,9 @@ export default async function Thread({ params }: { params: { id: string } }) {
                 return (
                   <div key={m.id} className={`flex ${mine ? "justify-end" : "justify-start"}`}>
                     <div className="w-full max-w-sm overflow-hidden rounded-2xl border border-line bg-white">
-                      <div className="bg-ink p-4 text-white">
+                      <div className="bg-brand p-4 text-white">
                         <div className="flex items-center justify-between text-[11px] font-medium uppercase tracking-widest text-white/80"><span>Quote · {q.eventType}</span><Status s={q.status} /></div>
-                        <div className="mt-1 font-display text-5xl">{inr(q.amount)}</div>
+                        <div className="mt-1 font-display text-4xl">{inr(q.amount)}</div>
                         <div className="text-xs text-white/80">for {fmtDate(q.eventDate)}</div>
                       </div>
                       <div className="space-y-3 p-4 text-sm">
@@ -100,7 +100,7 @@ export default async function Thread({ params }: { params: { id: string } }) {
               return (
                 <div key={m.id} className={`flex items-end gap-2 ${mine ? "justify-end" : "justify-start"}`}>
                   {!mine && m.sender && <Avatar name={m.sender.name} hue={m.sender.hue} size={28} />}
-                  <div className={`max-w-[78%] rounded-3xl px-4 py-2.5 text-[15px] ${mine ? "rounded-br-md bg-ink text-white" : "rounded-bl-md border border-line bg-white"}`}>
+                  <div className={`max-w-[78%] rounded-3xl px-4 py-2.5 text-[15px] ${mine ? "rounded-br-md bg-brand text-white" : "rounded-bl-md border border-line bg-white"}`}>
                     <div className="whitespace-pre-wrap break-words">{m.body}</div>
                     <div className={`mt-1 flex items-center gap-1 text-[10px] ${mine ? "text-white/50" : "text-ink-mute"}`}>
                       {fmtTime(m.createdAt)}{m.masked && <span title="Contact info hidden to keep the booking on-platform">· contact hidden</span>}

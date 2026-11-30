@@ -26,7 +26,7 @@ export default async function RequirementPage({ params }: { params: { id: string
         <div className="relative flex flex-wrap items-start justify-between gap-4">
           <div>
             <div className="eyebrow">Your requirement</div>
-            <h1 className="h-display mt-2 text-[40px] sm:text-6xl">{r.eventType} · {fmtDate(r.eventDate)}</h1>
+            <h1 className="h-display mt-2 text-3xl sm:text-5xl">{r.eventType} · {fmtDate(r.eventDate)}</h1>
             <div className="mt-3 flex flex-wrap gap-2 text-sm">
               <span className="chip">{r.locality}</span>
               <span className="chip">{r.dancers} dancers</span>
@@ -44,7 +44,7 @@ export default async function RequirementPage({ params }: { params: { id: string
 
       <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 className="h-display text-4xl">Your top {r.matches.length} matches</h2>
+          <h2 className="h-display text-3xl">Your top {r.matches.length} matches</h2>
           <p className="mt-1 text-sm text-ink-mute">Ranked on style, event type, distance, budget fit and verified reviews.</p>
         </div>
         <Link href="/choreographers" className="btn-ghost btn-sm">Browse everyone instead</Link>

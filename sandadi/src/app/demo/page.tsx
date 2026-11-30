@@ -14,18 +14,18 @@ export default async function Demo({ searchParams }: { searchParams: { next?: st
   return (
     <div className="container-x max-w-2xl py-12 sm:py-20">
       <div className="eyebrow">Demo</div>
-      <h1 className="h-display mt-3 text-5xl sm:text-6xl">Choose a view</h1>
+      <h1 className="h-display mt-3 text-4xl sm:text-5xl">Choose a view</h1>
       <p className="mt-3 text-ink-mute">No sign-up needed. You&apos;re signed in automatically; switch roles anytime.</p>
-      <div className="mt-8 divide-y divide-line border-y border-line">
+      <div className="mt-8 grid gap-3">
         {VIEWS.map((v) => (
           <form key={v.phone} action={demoLogin}>
             <input type="hidden" name="phone" value={v.phone} />
             {searchParams.next && <input type="hidden" name="next" value={searchParams.next} />}
-            <button className="group flex w-full items-center gap-4 py-5 text-left">
+            <button className="card group flex w-full items-center gap-4 p-5 text-left transition hover:border-brand/40 hover:shadow-lift">
               <div className="flex-1">
                 <div className="flex items-center gap-2">
-                  <span className="font-display text-2xl">{v.role}</span>
-                  {user?.phone === v.phone && <span className="text-[11px] uppercase tracking-wider text-accent">current</span>}
+                  <span className="font-display text-lg">{v.role}</span>
+                  {user?.phone === v.phone && <span className="rounded-full bg-brand-soft px-2 py-0.5 text-[11px] font-semibold text-brand">Current</span>}
                 </div>
                 <div className="mt-0.5 text-sm text-ink-mute">{v.name} · {v.text}</div>
               </div>
