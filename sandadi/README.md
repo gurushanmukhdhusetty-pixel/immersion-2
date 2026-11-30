@@ -4,7 +4,13 @@
 
 The concept and source of truth: [`docs/CONCEPT.md`](docs/CONCEPT.md) · Build plan and open decisions: [`docs/MVP_PLAN.md`](docs/MVP_PLAN.md)
 
-## Run it (about 2 minutes)
+**Live demo:** https://sandadi.vercel.app (Vercel + Neon Postgres, Washington DC region)
+
+## Deploying
+
+`vercel deploy --prod` from this folder. The `vercel-build` script syncs the schema and seeds demo data only when the database is empty. **Admin → Reset demo data** restores the demo.
+
+## Run it locally (about 2 minutes)
 
 ```bash
 cd sandadi
