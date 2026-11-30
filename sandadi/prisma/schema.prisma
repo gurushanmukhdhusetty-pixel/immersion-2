@@ -1,0 +1,298 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  CUSTOMER
+  CHOREOGRAPHER
+  ADMIN
+}
+
+enum ProfileStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
+enum RequirementStatus {
+  OPEN
+  BOOKED
+  CLOSED
+}
+
+enum MessageKind {
+  TEXT
+  QUOTE
+  SYSTEM
+}
+
+enum QuoteStatus {
+  SENT
+  ACCEPTED
+  DECLINED
+  WITHDRAWN
+}
+
+enum BookingStatus {
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+  DISPUTED
+}
+
+enum PaymentKind {
+  ADVANCE
+  BALANCE
+  REFUND
+}
+
+enum ReportStatus {
+  OPEN
+  RESOLVED
+}
+
+model User {
+  id         String   @id @default(cuid())
+  name       String
+  phone      String   @unique
+  email      String?
+  role       Role     @default(CUSTOMER)
+  locality   String?
+  hue        Int      @default(300)
+  photo      String? // face photo data URL
+  createdAt  DateTime @default(now())
+
+  sessions      Session[]
+  profile       ChoreographerProfile?
+  requirements  Requirement[]
+  conversations Conversation[]        @relation("CustomerConversations")
+  messages      Message[]
+  bookings      Booking[]             @relation("CustomerBookings")
+  reviews       Review[]
+  reports       Report[]
+}
+
+model Session {
+  id        String   @id
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+}
+
+model OtpCode {
+  id        String   @id @default(cuid())
+  phone     String
+  code      String
+  expiresAt DateTime
+  used      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([phone])
+}
+
+model ChoreographerProfile {
+  id                String        @id @default(cuid())
+  userId            String        @unique
+  user              User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  slug              String        @unique
+  headline          String
+  bio               String
+  instagram         String
+  styles            String[]
+  eventTypes        String[]
+  languages         String[]
+  experienceYears   Int
+  pastWork          String
+  locality          String
+  zone              String
+  startingPrice     Int
+  teamSize          Int           @default(1)
+  phoneAlt          String
+  emailPrimary      String
+  emailAlt          String
+  clientReferences  String[]
+  status            ProfileStatus @default(PENDING)
+  adminNote         String?
+  verifiedAt        DateTime?
+  ratingAvg         Float         @default(0)
+  reviewCount       Int           @default(0)
+  completedBookings Int           @default(0)
+  responseMins      Int           @default(30)
+  createdAt         DateTime      @default(now())
+
+  portfolio     PortfolioItem[]
+  matches       Match[]
+  conversations Conversation[]
+  bookings      Booking[]
+  reviews       Review[]
+}
+
+model PortfolioItem {
+  id        String               @id @default(cuid())
+  profileId String
+  profile   ChoreographerProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  kind      String // PHOTO | VIDEO
+  title     String
+  eventType String
+  caption   String
+  hue       Int
+  year      Int
+  imageData String? // data URL for uploads made through the demo
+}
+
+model Requirement {
+  id             String            @id @default(cuid())
+  customerId     String
+  customer       User              @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  eventType      String
+  eventDate      DateTime
+  locality       String
+  budgetMin      Int
+  budgetMax      Int
+  dancers        Int
+  styles         String[]
+  notes          String?
+  referenceImage String?
+  status         RequirementStatus @default(OPEN)
+  createdAt      DateTime          @default(now())
+
+  matches       Match[]
+  conversations Conversation[]
+  bookings      Booking[]
+}
+
+model Match {
+  id            String               @id @default(cuid())
+  requirementId String
+  requirement   Requirement          @relation(fields: [requirementId], references: [id], onDelete: Cascade)
+  profileId     String
+  profile       ChoreographerProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  score         Int
+  reasons       String[]
+
+  @@unique([requirementId, profileId])
+}
+
+model Conversation {
+  id            String               @id @default(cuid())
+  customerId    String
+  customer      User                 @relation("CustomerConversations", fields: [customerId], references: [id], onDelete: Cascade)
+  profileId     String
+  profile       ChoreographerProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  requirementId String?
+  requirement   Requirement?         @relation(fields: [requirementId], references: [id], onDelete: SetNull)
+  createdAt     DateTime             @default(now())
+  updatedAt     DateTime             @updatedAt
+
+  messages Message[]
+  quotes   Quote[]
+
+  @@unique([customerId, profileId])
+}
+
+model Message {
+  id             String       @id @default(cuid())
+  conversationId String
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  senderId       String?
+  sender         User?        @relation(fields: [senderId], references: [id], onDelete: SetNull)
+  kind           MessageKind  @default(TEXT)
+  body           String
+  quoteId        String?
+  masked         Boolean      @default(false)
+  createdAt      DateTime     @default(now())
+
+  @@index([conversationId, createdAt])
+}
+
+model Quote {
+  id             String       @id @default(cuid())
+  conversationId String
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  amount         Int
+  advancePct     Int
+  details        String
+  eventDate      DateTime
+  eventType      String
+  status         QuoteStatus  @default(SENT)
+  createdAt      DateTime     @default(now())
+
+  booking Booking?
+}
+
+model Booking {
+  id            String               @id @default(cuid())
+  code          String               @unique
+  quoteId       String               @unique
+  quote         Quote                @relation(fields: [quoteId], references: [id])
+  customerId    String
+  customer      User                 @relation("CustomerBookings", fields: [customerId], references: [id], onDelete: Cascade)
+  profileId     String
+  profile       ChoreographerProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  requirementId String?
+  requirement   Requirement?         @relation(fields: [requirementId], references: [id], onDelete: SetNull)
+  eventType     String
+  eventDate     DateTime
+  totalAmount   Int
+  advanceAmount Int
+  commissionPct Int
+  status        BookingStatus        @default(CONFIRMED)
+  details       String
+  completedAt   DateTime?
+  cancelledAt   DateTime?
+  createdAt     DateTime             @default(now())
+
+  payments Payment[]
+  review   Review?
+  reports  Report[]
+}
+
+model Payment {
+  id        String      @id @default(cuid())
+  bookingId String
+  booking   Booking     @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  kind      PaymentKind
+  amount    Int
+  method    String
+  reference String
+  createdAt DateTime    @default(now())
+}
+
+model Review {
+  id         String               @id @default(cuid())
+  bookingId  String               @unique
+  booking    Booking              @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  profileId  String
+  profile    ChoreographerProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  customerId String
+  customer   User                 @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  rating     Int
+  body       String
+  createdAt  DateTime             @default(now())
+}
+
+model Report {
+  id         String       @id @default(cuid())
+  bookingId  String
+  booking    Booking      @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  reporterId String
+  reporter   User         @relation(fields: [reporterId], references: [id], onDelete: Cascade)
+  reason     String
+  details    String
+  status     ReportStatus @default(OPEN)
+  resolution String?
+  createdAt  DateTime     @default(now())
+}
+
+model Waitlist {
+  id        String   @id @default(cuid())
+  category  String
+  name      String
+  phone     String
+  createdAt DateTime @default(now())
+}
